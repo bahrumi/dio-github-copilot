@@ -126,6 +126,22 @@ dl.cola div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap
 dl.cola dt{font-weight:700}dl.cola dd{margin:0}
 @media(max-width:600px){dl.cola div{grid-template-columns:1fr;gap:2px}}
 .vo .onde{font-size:14px;margin:8px 0 0;color:var(--soft)}
+
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.res > div{padding:14px 16px;border-radius:10px;background:var(--tint)}
+.res > div.hl{background:var(--cb);outline:2px solid var(--c)}
+.res b{display:block;font-size:13px;color:var(--c);margin-bottom:4px}
+.res p{margin:0;font-size:16px}
+.step .tm span{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+h4.bt{font-size:19px;margin:0 0 10px;line-height:1.2}
+ul.faca{margin:0 0 12px;padding-left:20px}ul.faca li{margin:4px 0}
+.step .fala{margin-top:4px}
+.fala i{color:var(--soft);font-style:italic}
+.conf{margin:12px 0 0;font-size:15px;padding:8px 12px;border-radius:8px;background:var(--tint)}
+.step .prompt{margin:4px 0 14px}
+details.termos{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.termos summary{cursor:pointer;font-weight:700;min-height:28px}
+details.termos dl{margin-top:8px}
 .view{display:none}.view.on{display:block}
 body.solo .ov{display:none}
 .box{border-radius:10px;padding:14px 16px;background:var(--cb)}
@@ -247,6 +263,7 @@ footer{color:var(--soft);font-size:14px}
 <footer class="band"><div class="in">Montado a partir de GUIA_GRAVACAO.md, 00_producao, 02_roteiros_curso, 05_desafio/02_roteiros, 03_prompts e 04_formato_C_audios do ScorpionBits_DIO_Kit. Os tempos de estúdio são estimativas; os tempos de vídeo são as metas do roteiro.</div></footer>
 
 <script src="data.js"></script>
+<script src="videos.js"></script>
 <script src="contexto.js"></script>
 <script>
 {
@@ -290,67 +307,49 @@ const chip = (v, cur) => {
   return `<${link ? 'a' : 'span'} ${link} class="chip ${v[3]}${cur ? ' cur' : ''}"><b>${v[0]} · ${v[1]}</b><i>${nome(v[2])} · ${stLab[v[3]]}</i></${link ? 'a' : 'span'}>`;
 };
 $('#map').innerHTML = C.mapa.map(a => `<div class="aula"><div><h3><small>${a.trilha}</small>${a.aula}</h3><p>${a.ideia}</p></div><div class="chips">${a.videos.map(v => chip(v)).join('')}</div></div>`).join('');
-const ctxHtml = v => {
-  const c = C.video[v.id]; if (!c) return '';
-  const aula = C.mapa.find(a => a.videos.some(x => x[0] === v.id));
-  return `<div class="ctx"><h3>Entenda antes de gravar</h3>
-    <div class="aulastrip"><div class="lab2">${aula.trilha} · ${aula.aula}: ${aula.ideia}</div><div class="chips">${aula.videos.map(x => chip(x, x[0] === v.id)).join('')}</div></div>
-    <p class="frase"><small>Se o aluno lembrar de uma coisa só, que seja esta</small>${c.frase}</p>
-    <div class="grid">
-      <div><h4>De onde o aluno vem</h4><p>${c.vem}</p></div>
-      <div><h4>O que você ensina aqui</h4><ul>${c.ensina.map(x => `<li>${x}</li>`).join('')}</ul></div>
-    </div>
-    <div class="flow"><div><b>O projeto no começo</b>${c.de}</div><div class="arr" aria-hidden="true">→</div><div><b>O projeto no fim</b>${c.para}</div></div>
-    <h4>Cola: termos que você vai explicar</h4>
-    <dl class="cola">${c.conceitos.map(k => `<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('')}</dl>
-    <div class="grid" style="margin-top:16px">
-      <div><h4>Cuidado para não</h4><ul>${c.evite.map(x => `<li>${x}</li>`).join('')}</ul></div>
-      <div><h4>Depois deste vídeo</h4><p>${c.depois}</p></div>
-    </div></div>`;
-};
-
 // Vídeos
 let copies = [];
-$('#videos').innerHTML = D.videos.map((v, vi) => {
+const cp = t => { copies.push(t); return copies.length - 1; };
+$('#videos').innerHTML = D.videos.map(v => {
   const sid = slug(v.id);
-  const prompts = v.blocos.filter(b => b.prompt);
-  const steps = v.blocos.map((b, bi) => {
-    let pr = '';
-    if (b.prompt) {
-      copies.push(b.prompt.txt);
-      pr = `<div class="prompt" id="${sid}-${b.prompt.id.split('-').pop().toLowerCase()}"><div class="ph"><span>Colar no Copilot · ${b.prompt.id}${b.promptNota ? `<small>${b.promptNota}</small>` : ''}</span><button type="button" data-c="${copies.length - 1}">Copiar</button></div><p>${b.prompt.txt}</p></div>`;
-    }
-    return `<div class="step"><div class="tm">${b.t}</div><div>
-      <div class="lab">Na tela</div><div class="tela">${b.tela}</div>
-      <div class="lab">Fale (com suas palavras)</div><div class="fala">${b.fala}</div>${pr}</div></div>`;
-  }).join('');
-  const textos = (v.textos || []).map(t => {
-    copies.push(t.txt);
-    return `<div class="prompt doc"><div class="ph"><span>${t.nome}</span><button type="button" data-c="${copies.length - 1}">Copiar</button></div><pre>${esc(t.txt)}</pre></div>`;
-  }).join('');
-  const next = D.ordem[D.ordem.findIndex(o => o.id === v.id) + 1];
-  const nextV = next && byId[next.id];
   const pos = D.ordem.findIndex(o => o.id === v.id) + 1;
+  const next = D.ordem[pos];
+  const nextV = next && byId[next.id];
+  const termos = (C.video[v.id] || {}).conceitos || [];
+  const r = v.resumo;
+  const steps = v.blocos.map((b, bi) => `<div class="step">
+      <div class="tm">${b.t}<span>Bloco ${bi + 1} de ${v.blocos.length}</span></div>
+      <div>
+        <h4 class="bt">${b.titulo}</h4>
+        <div class="lab">Faça</div>
+        <ul class="faca">${b.faca.map(f => `<li>${f}</li>`).join('')}</ul>
+        ${b.prompt ? `<div class="prompt"><div class="ph"><span>Colar no Copilot · ${b.prompt.id}${b.promptNota ? `<small>(${b.promptNota})</small>` : ''}</span><button type="button" data-c="${cp(b.prompt.txt)}">Copiar</button></div><p>${b.prompt.txt}</p></div>` : ''}
+        <div class="lab">Fale (pode ler ou falar com suas palavras)</div>
+        <div class="fala">${b.fala}</div>
+        <p class="conf"><b>Antes de seguir, confira:</b> ${b.confira}</p>
+      </div></div>`).join('');
   return `<section class="band video view ${v.quem}" id="${sid}" data-q="${v.quem}">
    <div class="in">
     <a class="back" href="#ordem">← Ordem do dia</a>
     <div class="vhead"><div><div class="id">Vídeo ${pos} de hoje · ${v.id} · ${P[v.quem].nome} · ${v.trilha}</div><h2>${v.titulo}</h2></div>
       <div class="stats"><div><b>${v.min} min</b>duração final</div><div><b>${v.estudio}</b>no estúdio (estim.)</div></div></div>
-    ${ctxHtml(v)}
-    <div class="intro"><h3>O que você faz na tela</h3><p>${v.intro}</p><p class="goal"><b>No fim do vídeo:</b> ${v.esperado}</p></div>
-    ${v.alerta ? `<div class="alert"><b>Atenção.</b> ${v.alerta}</div>` : ''}
-    <div class="two">
-      <div class="box"><h3>1. Baixar</h3><ul class="dl">${v.baixar.map(d => `<li><a class="dlb" href="${d.href}" download>${d.href.split('/').pop()}</a><span>${d.desc}</span></li>`).join('')}</ul></div>
-      <div class="box"><h3>2. Preparar antes do REC</h3><p class="pasta"><b>Pasta no VS Code:</b> ${v.pasta}</p><ul class="ck">${v.preparar.map((p, i) => `<li><label><input type="checkbox" id="ck-${sid}-p${i}" data-k="${v.id}-p${i}"><span>${p}</span></label></li>`).join('')}</ul></div>
+    <div class="res">
+      <div><b>O que já foi feito</b><p>${r.antes}</p></div>
+      <div class="hl"><b>O que fazer neste vídeo</b><p>${r.agora}</p></div>
+      <div><b>Como o projeto tem que ficar</b><p>${r.fim}</p></div>
     </div>
-    ${textos ? `<div style="margin-top:16px">${textos}</div>` : ''}
-    <div class="plist"><b>Prompts que você vai colar no Copilot (${prompts.length}):</b> ${prompts.map(b => `<a href="#${sid}-${b.prompt.id.split('-').pop().toLowerCase()}">${b.prompt.id} aos ${b.t.split('–')[0]}</a>`).join(' · ')}. Eles estão no roteiro abaixo, no momento certo, com botão Copiar.</div>
-    <h3 class="rh">3. Gravar, bloco por bloco</h3>
+    ${v.decisao ? `<div class="alert"><b>Já decidido:</b> ${v.decisao}</div>` : ''}
+    <div class="two">
+      <div class="box"><h3>Baixar</h3><ul class="dl">${v.baixar.map(d => `<li><a class="dlb" href="${d.href}" download>${d.href.split('/').pop()}</a><span>${d.desc}</span></li>`).join('')}</ul></div>
+      <div class="box"><h3>Preparar antes de gravar</h3><ul class="ck">${v.preparar.map((p, i) => `<li><label><input type="checkbox" id="ck-${sid}-p${i}" data-k="${v.id}-p${i}"><span>${p}</span></label></li>`).join('')}</ul></div>
+    </div>
+    ${(v.textos || []).map(t => `<div class="prompt doc" style="margin-top:16px"><div class="ph"><span>${t.nome}</span><button type="button" data-c="${cp(t.txt)}">Copiar</button></div><pre>${esc(t.txt)}</pre></div>`).join('')}
+    ${termos.length ? `<details class="termos"><summary>Termos que você pode precisar explicar (${termos.length})</summary><dl class="cola">${termos.map(k => `<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('')}</dl></details>` : ''}
+    <h3 class="rh">Gravando, bloco por bloco</h3>
     <div class="steps">${steps}</div>
     <div class="outs">
-      <div><h3>Frase para fechar</h3><p>${v.fechar}</p></div>
       <div><h3>Se der errado</h3><p>${v.falhou}</p></div>
-      <div><h3>4. Entregar / registrar</h3><ul>${v.entregar.map(e => `<li>${e}</li>`).join('')}</ul></div>
+      <div><h3>Depois de gravar</h3><ul>${v.entregar.map(e => `<li>${e}</li>`).join('')}</ul></div>
     </div>
     <div class="vfoot"><a href="#ordem">← Voltar para a ordem</a>${nextV ? `<a href="#${slug(nextV.id)}">Próximo: ${nextV.id} (${P[nextV.quem].nome}) →</a>` : '<a href="#narracoes">Próximo: narrações →</a>'}</div>
    </div></section>`;

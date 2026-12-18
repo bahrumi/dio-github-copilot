@@ -1,29 +1,24 @@
 # Gravação de hoje (18/12/2026) — Milan e Giovane
 
+Site: https://bahrumi.github.io/dio-github-copilot/
+
 ## Ordem
 
-1. **C3.2 — Organizando as instruções do projeto** · Giovane · 6 min de vídeo, 20 a 25 min de estúdio
+1. **C3.2 — Organizando as instruções do projeto** · Giovane · 6 min de vídeo
    - Enquanto isso: Milan prepara as pastas dele: cópias de 03, 05, D03 e D03-bug com npm ci, e confere onde fica a tela de MCP no VS Code.
-2. **C3.3 — Comparando respostas com e sem contexto** · Giovane · 8 min de vídeo, 25 a 30 min de estúdio
+2. **C3.3 — Comparando respostas com e sem contexto** · Giovane · 8 min de vídeo
    - Enquanto isso: Milan continua a preparação.
-3. **C4.2 — Conectando ferramentas ao agente** · Milan · 7 min de vídeo, 25 min de estúdio
+3. **C4.2 — Conectando ferramentas ao agente** · Milan · 7 min de vídeo
    - Enquanto isso: Giovane prepara o D5.1: acesso ao repositório, Settings > Pages, cópia de D04 com npm ci.
-4. **C4.3 — Utilizando MCP em uma tarefa real** · Milan · 8 min de vídeo, 30 min de estúdio
+4. **C4.3 — Utilizando MCP em uma tarefa real** · Milan · 8 min de vídeo
    - Enquanto isso: Giovane continua o D5.1.
-5. **C4.4 — Reutilizando instruções e processos** · Milan · 5 min de vídeo, 15 min de estúdio
-6. **C5.2 — Encontrando e corrigindo um bug** · Milan · 8 min de vídeo, 25 min de estúdio
-7. **D4.2 — Revisando, testando e corrigindo** · Milan · 12 min de vídeo, 35 min de estúdio
+5. **C4.4 — Reutilizando instruções e processos** · Milan · 5 min de vídeo
+6. **C5.2 — Encontrando e corrigindo um bug** · Milan · 8 min de vídeo
+7. **D4.2 — Revisando, testando e corrigindo** · Milan · 12 min de vídeo
    - Enquanto isso: Giovane testa o push do D5.1 (git ls-remote) sem publicar nada.
-8. **D5.1 — Publicando no GitHub Pages** · Giovane · 18 min de vídeo, 50 a 60 min de estúdio
+8. **D5.1 — Publicando no GitHub Pages** · Giovane · 18 min de vídeo
    - Enquanto isso: Milan ensaia as narrações.
-9. **Narrações em off (5)** · Milan + Giovane · ~15 min, só voz
-
-## Por que essa ordem
-
-- **Giovane abre o dia com C3.2 e C3.3.** São curtos, sem risco, e o C3.3 gera o **plano B** que o Thales usa no C3.4 à tarde.
-- **Milan grava tudo dele em sequência.** C4.2 → C4.3 → C4.4 continuam na mesma pasta (o resultado de um é o começo do outro). C5.2 e D4.2 são os dois de “achar e corrigir bug”, então o raciocínio é o mesmo. Uma troca de pessoa só.
-- **D5.1 fica por último na tela.** É o mais longo (18 min) e o mais arriscado: depende de acesso ao GitHub e do Actions. Isso dá a manhã inteira para o Giovane resolver o acesso. E a URL que sair dele é necessária para o D5.2 do Thales à tarde.
-- **Narrações no final**, todas de uma vez: é só voz, sem tela, e o kit pede gravar depois da tela.
+9. **Narrações em off (5)** · Milan + Giovane
 
 ## Antes do primeiro REC
 
@@ -47,5 +42,3 @@
 - [ ] Plano B do C3.3 (texto completo), para o C3.4.
 - [ ] URL publicada e hash do commit do D5.1, para o D5.2.
 - [ ] Qual caminho foi usado no C4.2 (MCP ou arquivo) e qualquer problema dos takes da manhã.
-
-Fica com ele à tarde — tela: C2.4 Alvo circular, C3.4 Pontuação, C5.3 Git e GitHub, C5.4 Enviar ao GitHub, D3.2 Progressão e vitória, D4.1 Interface e feedback, D5.2 Entrega e README. Narrações: C2.3, C3.1, C5.3, D1.1, D2.1.
