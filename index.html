@@ -89,6 +89,43 @@ ul.dl li{display:grid;gap:2px}ul.dl span{font-size:14px;color:var(--soft)}
 .plist a{font-weight:700;color:var(--c)}
 .rh{font-size:20px;margin-top:26px}
 .prompt.doc pre{margin:0;padding:12px 14px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:260px;overflow:auto}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.st.feito{background:var(--tint);color:var(--soft)}
+.st.hoje{background:#ffb400;color:#1d1400}
+.st.tarde{background:transparent;color:var(--soft);border:1.5px dashed var(--soft)}
+.map{display:grid;gap:10px}
+.aula{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 18px;padding:14px 0;border-top:1px solid var(--line)}
+.aula h3{font-size:16px}.aula h3 small{display:block;font-weight:600;color:var(--soft);font-size:13px;margin-bottom:2px}
+.aula p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{display:grid;gap:1px;padding:7px 11px;border-radius:9px;font-size:13px;text-decoration:none;border:1.5px solid transparent;min-width:120px}
+.chip b{font-size:14px}
+.chip.feito{background:var(--tint);color:var(--soft)}
+.chip.hoje{background:#ffb400;color:#1d1400}
+.chip.tarde{border:1.5px dashed var(--soft);color:var(--soft)}
+.chip.cur{outline:3px solid var(--c);outline-offset:2px}
+.chip i{font-style:normal;font-weight:600}
+@media(max-width:700px){.aula{grid-template-columns:1fr}}
+.ctx{border:2px solid var(--c);border-radius:14px;padding:18px 20px;margin-bottom:20px}
+.ctx > h3{font-size:20px;margin-bottom:12px}
+.aulastrip{margin-bottom:16px}.aulastrip .lab2{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.frase{font-size:clamp(20px,2.6vw,26px);line-height:1.3;font-weight:700;margin:0 0 18px;padding:14px 18px;background:var(--cb);border-radius:10px}
+.frase small{display:block;font-size:13px;font-weight:700;color:var(--c);margin-bottom:4px}
+.ctx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ctx h4{font-size:14px;color:var(--c);margin:0 0 6px}
+.ctx p,.ctx ul{margin:0;font-size:16px}.ctx ul{padding-left:20px}.ctx li{margin:3px 0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:18px 0}
+.flow > div{padding:12px 14px;border-radius:10px;background:var(--tint);font-size:15px}
+.flow > div b{display:block;font-size:13px;color:var(--soft);margin-bottom:2px}
+.flow .arr{display:grid;place-items:center;background:none;font-size:24px;color:var(--c);padding:0}
+@media(max-width:600px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg)}}
+dl.cola{margin:0;display:grid;gap:8px}
+dl.cola div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+dl.cola dt{font-weight:700}dl.cola dd{margin:0}
+@media(max-width:600px){dl.cola div{grid-template-columns:1fr;gap:2px}}
+.vo .onde{font-size:14px;margin:8px 0 0;color:var(--soft)}
 .view{display:none}.view.on{display:block}
 body.solo .ov{display:none}
 .box{border-radius:10px;padding:14px 16px;background:var(--cb)}
@@ -159,6 +196,15 @@ footer{color:var(--soft);font-size:14px}
   </div>
 </section>
 
+<section class="band ov" id="mapa">
+  <div class="in">
+    <h2>Mapa do curso: onde cada vídeo entra</h2>
+    <p class="sub">A história completa, na ordem em que o aluno assiste. Assim vocês sabem o que veio antes e o que vem depois de cada gravação.</p>
+    <div class="legend"><span class="st feito">já gravado</span><span class="st hoje">hoje, Milan e Giovane</span><span class="st tarde">Thales, à tarde</span></div>
+    <div class="map" id="map"></div>
+  </div>
+</section>
+
 <section class="band tint ov" id="antes">
   <div class="in two">
     <div>
@@ -201,6 +247,7 @@ footer{color:var(--soft);font-size:14px}
 <footer class="band"><div class="in">Montado a partir de GUIA_GRAVACAO.md, 00_producao, 02_roteiros_curso, 05_desafio/02_roteiros, 03_prompts e 04_formato_C_audios do ScorpionBits_DIO_Kit. Os tempos de estúdio são estimativas; os tempos de vídeo são as metas do roteiro.</div></footer>
 
 <script src="data.js"></script>
+<script src="contexto.js"></script>
 <script>
 {
 const D = window.GUIA;
@@ -234,6 +281,34 @@ $('#why').innerHTML = D.porque.map(p => `<p>${p}</p>`).join('');
 $('#pre').innerHTML = D.antes.map((a, i) => `<li><label><input type="checkbox" id="ck-pre-${i}" data-k="pre-${i}"><span>${a}</span></label></li>`).join('');
 $('#rules').innerHTML = D.regras.map(r => `<li>${r}</li>`).join('');
 
+// Mapa do curso
+const C = window.CONTEXTO;
+const stLab = {feito:'já gravado', hoje:'hoje', tarde:'à tarde'};
+const nome = q => q === 'T' ? 'Thales' : P[q].nome;
+const chip = (v, cur) => {
+  const link = byId[v[0]] ? `href="#${slug(v[0])}"` : '';
+  return `<${link ? 'a' : 'span'} ${link} class="chip ${v[3]}${cur ? ' cur' : ''}"><b>${v[0]} · ${v[1]}</b><i>${nome(v[2])} · ${stLab[v[3]]}</i></${link ? 'a' : 'span'}>`;
+};
+$('#map').innerHTML = C.mapa.map(a => `<div class="aula"><div><h3><small>${a.trilha}</small>${a.aula}</h3><p>${a.ideia}</p></div><div class="chips">${a.videos.map(v => chip(v)).join('')}</div></div>`).join('');
+const ctxHtml = v => {
+  const c = C.video[v.id]; if (!c) return '';
+  const aula = C.mapa.find(a => a.videos.some(x => x[0] === v.id));
+  return `<div class="ctx"><h3>Entenda antes de gravar</h3>
+    <div class="aulastrip"><div class="lab2">${aula.trilha} · ${aula.aula}: ${aula.ideia}</div><div class="chips">${aula.videos.map(x => chip(x, x[0] === v.id)).join('')}</div></div>
+    <p class="frase"><small>Se o aluno lembrar de uma coisa só, que seja esta</small>${c.frase}</p>
+    <div class="grid">
+      <div><h4>De onde o aluno vem</h4><p>${c.vem}</p></div>
+      <div><h4>O que você ensina aqui</h4><ul>${c.ensina.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    </div>
+    <div class="flow"><div><b>O projeto no começo</b>${c.de}</div><div class="arr" aria-hidden="true">→</div><div><b>O projeto no fim</b>${c.para}</div></div>
+    <h4>Cola: termos que você vai explicar</h4>
+    <dl class="cola">${c.conceitos.map(k => `<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('')}</dl>
+    <div class="grid" style="margin-top:16px">
+      <div><h4>Cuidado para não</h4><ul>${c.evite.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div><h4>Depois deste vídeo</h4><p>${c.depois}</p></div>
+    </div></div>`;
+};
+
 // Vídeos
 let copies = [];
 $('#videos').innerHTML = D.videos.map((v, vi) => {
@@ -261,7 +336,8 @@ $('#videos').innerHTML = D.videos.map((v, vi) => {
     <a class="back" href="#ordem">← Ordem do dia</a>
     <div class="vhead"><div><div class="id">Vídeo ${pos} de hoje · ${v.id} · ${P[v.quem].nome} · ${v.trilha}</div><h2>${v.titulo}</h2></div>
       <div class="stats"><div><b>${v.min} min</b>duração final</div><div><b>${v.estudio}</b>no estúdio (estim.)</div></div></div>
-    <div class="intro"><h3>O que acontece neste vídeo</h3><p>${v.intro}</p><p class="goal"><b>No fim do vídeo:</b> ${v.esperado}</p></div>
+    ${ctxHtml(v)}
+    <div class="intro"><h3>O que você faz na tela</h3><p>${v.intro}</p><p class="goal"><b>No fim do vídeo:</b> ${v.esperado}</p></div>
     ${v.alerta ? `<div class="alert"><b>Atenção.</b> ${v.alerta}</div>` : ''}
     <div class="two">
       <div class="box"><h3>1. Baixar</h3><ul class="dl">${v.baixar.map(d => `<li><a class="dlb" href="${d.href}" download>${d.href.split('/').pop()}</a><span>${d.desc}</span></li>`).join('')}</ul></div>
@@ -284,7 +360,7 @@ $('#videos').innerHTML = D.videos.map((v, vi) => {
 $('#vos').innerHTML = D.vos.map(v => {
   copies.push(v.txt);
   return `<div class="vo ${v.quem}" data-q="${v.quem}"><div class="h"><b>${v.id}</b>${whoTag(v.quem)}</div>
-  <q>${v.txt}</q><small>${v.dur} · imagem: ${v.visual}</small>
+  <q>${v.txt}</q><small>${v.dur} · imagem: ${v.visual}</small><p class="onde">${C.vo[v.id] || ''}</p>
   <label class="chk"><input type="checkbox" id="ck-${slug(v.id)}" data-k="${v.id}"> gravado (2 takes)</label></div>`;
 }).join('');
 $('#vorules').innerHTML = D.voRegras.map(r => `<li>${r}</li>`).join('');
@@ -295,7 +371,7 @@ $('#th-tela').textContent = D.thales.tela.join(', ');
 $('#th-vo').textContent = D.thales.vo.join(', ');
 
 // Nav
-$('#nav').innerHTML = `<a href="#ordem">Ordem</a><a href="#antes">Antes do REC</a>` +
+$('#nav').innerHTML = `<a href="#ordem">Ordem</a><a href="#mapa">Mapa do curso</a><a href="#antes">Antes do REC</a>` +
   D.videos.map(v => `<a class="pill who ${v.quem}" data-q="${v.quem}" href="#${slug(v.id)}">${v.id}</a>`).join('') +
   `<a href="#narracoes">Narrações</a><a href="#thales">Thales</a>`;
 
