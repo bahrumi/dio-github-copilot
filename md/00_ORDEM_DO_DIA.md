@@ -20,6 +20,17 @@ Site: https://bahrumi.github.io/dio-github-copilot/
    - Enquanto isso: Milan ensaia as narrações.
 9. **Narrações em off (5)** · Milan + Giovane
 
+### Se sobrar tempo: adiantar o Thales
+
+10. **D3.2 — Implementando pontuação e progressão** · Thales · 15 min de vídeo
+   - Obs.: Extra: era do Thales. Quem estiver livre pode adiantar.
+11. **D4.1 — Melhorando a experiência do jogador** · Thales · 15 min de vídeo
+   - Obs.: Extra: era do Thales. Pode gravar em qualquer ordem em relação ao D3.2 (as pastas são independentes).
+12. **D5.2 — Documentando e entregando o projeto** · Thales · 10 min de vídeo
+   - Obs.: Extra: só depois que o link do D5.1 estiver funcionando.
+13. **Narrações do desafio (2)** · Thales
+   - Obs.: Extra: as duas narrações do desafio (D1.1 e D2.1).
+
 ## Antes do primeiro REC
 
 - [ ] Mandar mensagem pro Thales logo cedo e pedir quatro respostas: (1) o Giovane tem permissão de push e de Settings no repositório **scorpion-bits/dio-copilot-bit-factory** para o D5.1? (2) existe uma issue de verdade no GitHub para o C4.2 ou vamos pelo arquivo local? (3) qual conta Copilot Free está logada no PC do estúdio? (4) no teste dele, as instruções automáticas (`.github/copilot-instructions.md`) funcionaram no Free?

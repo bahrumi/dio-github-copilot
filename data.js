@@ -4,7 +4,8 @@ window.GUIA = {
   data: '18/12/2026',
   pessoas: {
     G: { nome: 'Giovane', cor: 'g' },
-    M: { nome: 'Milan', cor: 'm' }
+    M: { nome: 'Milan', cor: 'm' },
+    T: { nome: 'Thales', cor: 't' }
   },
 
   // Coisas para resolver antes do primeiro REC
@@ -35,13 +36,18 @@ window.GUIA = {
     { id: 'C5.2', quem: 'M', enquanto: '' },
     { id: 'D4.2', quem: 'M', enquanto: 'Giovane testa o push do D5.1 (git ls-remote) sem publicar nada.' },
     { id: 'D5.1', quem: 'G', enquanto: 'Milan ensaia as narrações.' },
-    { id: 'VO', quem: 'MG', enquanto: '' }
+    { id: 'VO', quem: 'MG', enquanto: '' },
+    { id: 'D3.2', quem: 'T', extra: true, enquanto: 'Extra: era do Thales. Quem estiver livre pode adiantar.' },
+    { id: 'D4.1', quem: 'T', extra: true, enquanto: 'Extra: era do Thales. Pode gravar em qualquer ordem em relação ao D3.2 (as pastas são independentes).' },
+    { id: 'D5.2', quem: 'T', extra: true, enquanto: 'Extra: só depois que o link do D5.1 estiver funcionando.' },
+    { id: 'VO-D', quem: 'T', extra: true, enquanto: 'Extra: as duas narrações do desafio (D1.1 e D2.1).' }
   ],
 
   porque: [
     '<b>Giovane abre o dia com C3.2 e C3.3.</b> São curtos, sem risco, e o C3.3 gera o <b>plano B</b> que o Thales usa no C3.4 à tarde.',
     '<b>Milan grava tudo dele em sequência.</b> C4.2 → C4.3 → C4.4 continuam na mesma pasta (o resultado de um é o começo do outro). C5.2 e D4.2 são os dois de “achar e corrigir bug”, então o raciocínio é o mesmo. Uma troca de pessoa só.',
     '<b>D5.1 fica por último na tela.</b> É o mais longo (18 min) e o mais arriscado: depende de acesso ao GitHub e do Actions. Isso dá a manhã inteira para o Giovane resolver o acesso. E a URL que sair dele é necessária para o D5.2 do Thales à tarde.',
+    '<b>Se sobrar tempo, adiantem o Thales</b> (itens 10 a 13). O D5.2 só depois do link do D5.1 funcionar.',
     '<b>Narrações no final</b>, todas de uma vez: é só voz, sem tela, e o kit pede gravar depois da tela.'
   ],
 
@@ -57,6 +63,12 @@ window.GUIA = {
       txt: 'Vamos configurar o ambiente, transformar uma ideia em código, fornecer contexto, explorar ferramentas e validar nosso resultado. Ao final, teremos uma aplicação versionada.' },
     { id: 'D5.1-VO', quem: 'G', dur: '18 s', visual: 'Código → build → dist → Pages → navegador.',
       txt: 'O Vite gera a versão de distribuição. O GitHub Actions executa o processo de build e publica os arquivos no GitHub Pages. Depois, verificamos o endereço final no navegador.' }
+  ],
+  vosExtra: [
+    { id: 'D1.1-VO', quem: 'T', dur: '20 s', visual: 'Gameplay do exemplo com contador e vitória.',
+      txt: 'Começamos com zero energia. Cada clique produz um recurso. O jogador pode economizar ou investir em melhorias. Ao acumular cem unidades, alcança o objetivo. Você pode escolher outro tema.' },
+    { id: 'D2.1-VO', quem: 'T', dur: '15 s', visual: 'Quatro etapas: ação, evento, estado, resultado.',
+      txt: 'O jogador realiza uma ação. A aplicação recebe um evento, atualiza seu estado e apresenta um resultado. Essa sequência é o núcleo de nosso jogo.' }
   ],
   voRegras: [
     'Voz seca, sem música, ritmo natural. Não ler as indicações de imagem.',

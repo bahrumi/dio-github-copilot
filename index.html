@@ -12,7 +12,7 @@
 --bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#17222d,#e6edf3);--soft:light-dark(#566472,#9fb0bf);
 --line:light-dark(#dfe5ea,#263646);--tint:light-dark(#f2f5f7,#132130);
 --navy:#14273a;--g:light-dark(#0a7a6a,#3cc2ad);--gbg:light-dark(#e3f4f1,#0f2b28);
---m:light-dark(#2b56b5,#7fa2f0);--mbg:light-dark(#e7edfb,#16223d);--warn:light-dark(#9a4a00,#ffb366);--warnbg:light-dark(#fff3e4,#2e2112)}
+--m:light-dark(#2b56b5,#7fa2f0);--mbg:light-dark(#e7edfb,#16223d);--warn:light-dark(#9a4a00,#ffb366);--warnbg:light-dark(#fff3e4,#2e2112);--t:light-dark(#a3471c,#f0905f);--tbg:light-dark(#fbece5,#2e1a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
@@ -37,7 +37,7 @@ nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 
 nav a:hover{background:var(--tint)}
 nav .pill{color:#fff}
 .who{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;white-space:nowrap}
-.G{background:var(--g)}.M{background:var(--m)}.MG{background:linear-gradient(90deg,var(--m) 50%,var(--g) 50%)}
+.G{background:var(--g)}.M{background:var(--m)}.T{background:var(--t)}.MG{background:linear-gradient(90deg,var(--m) 50%,var(--g) 50%)}
 :root[data-theme=dark] .who,:root .who{color:#fff}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
@@ -71,6 +71,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
 .video{border-top:6px solid var(--c)}
 .video.G{--c:var(--g);--cb:var(--gbg);background:var(--bg)}
 .video.M{--c:var(--m);--cb:var(--mbg);background:var(--bg)}
+.video.T{--c:var(--t);--cb:var(--tbg);background:var(--bg)}
 .vhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
 .vhead .id{font-size:15px;font-weight:800;color:var(--c)}
 .vhead h2{margin:4px 0 0}
@@ -130,7 +131,7 @@ dl.cola dt{font-weight:700}dl.cola dd{margin:0}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
 .res > div{padding:14px 16px;border-radius:10px;background:var(--tint)}
 .res > div.hl{background:var(--cb);outline:2px solid var(--c)}
-.res b{display:block;font-size:13px;color:var(--c);margin-bottom:4px}
+.res > div > b{display:block;font-size:13px;color:var(--c);margin-bottom:4px}
 .res p{margin:0;font-size:16px}
 .step .tm span{display:block;font-size:13px;font-weight:600;color:var(--soft)}
 h4.bt{font-size:19px;margin:0 0 10px;line-height:1.2}
@@ -170,7 +171,8 @@ body.solo .ov{display:none}
 /* vo */
 .vos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .vo{border-radius:10px;padding:16px;border:1px solid var(--line);border-top:5px solid var(--c);background:var(--bg)}
-.vo.G{--c:var(--g)}.vo.M{--c:var(--m)}
+.vo.G{--c:var(--g)}.vo.M{--c:var(--m)}.vo.T{--c:var(--t)}
+ol.order li.sep{display:block;border:0;padding:18px 0 0;background:none}ol.order li.sep h3{font-size:20px}ol.order li.sep p{margin:4px 0 0;color:var(--soft);font-size:15px}
 .vo .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .vo .h b{font-size:17px}
 .vo q{display:block;font-size:19px;line-height:1.45;quotes:none;margin:6px 0 10px}
@@ -240,7 +242,7 @@ footer{color:var(--soft);font-size:14px}
   <div class="in">
     <a class="back" href="#ordem">← Ordem do dia</a>
     <h2>Narrações em off</h2>
-    <p class="sub">Gravar no final, só voz. Milan e Giovane, um depois do outro.</p>
+    <p class="sub">Gravar no final, só voz. Milan e Giovane, um depois do outro. As duas últimas (D1.1 e D2.1) eram do Thales: só se sobrar tempo.</p>
     <div class="vos" id="vos"></div>
     <ul class="plain" id="vorules" style="margin-top:18px"></ul>
   </div>
@@ -281,15 +283,16 @@ const whoTag = q => `<span class="who ${q}">${q === 'MG' ? 'Milan + Giovane' : P
 // Ordem
 $('#list').innerHTML = D.ordem.map((o, i) => {
   const v = byId[o.id];
-  const nm = v ? `${v.id} · ${v.titulo}` : 'Narrações em off (5)';
+  const nm = v ? `${v.id} · ${v.titulo}` : (o.id === 'VO-D' ? 'Narrações do desafio (2)' : 'Narrações em off (5)');
   const href = v ? '#' + slug(v.id) : '#narracoes';
-  const meta = v ? `${v.min} min de vídeo · ${v.estudio} de estúdio` : 'cerca de 15 min · só voz';
+  const meta = v ? `${v.min} min de vídeo · ${v.estudio} de estúdio` : (o.id === 'VO-D' ? 'cerca de 5 min · só voz' : 'cerca de 15 min · só voz');
+  const sep = o.extra && !D.ordem[i - 1].extra ? `<li class="sep"><h3>Se sobrar tempo: adiantar o Thales</h3><p>Guias no mesmo formato. Quem gravar se apresenta normalmente; o conteúdo é o mesmo.</p></li>` : '';
   const bg = o.quem === 'MG' ? 'var(--navy)' : `var(--${P[o.quem].cor})`;
-  return `<li data-q="${o.quem}" data-k="o-${o.id}">
+  return sep + `<li data-q="${o.quem}" data-k="o-${o.id}">
     <span class="num" style="background:${bg}">${i + 1}</span>
     <div><div class="t"><a href="${href}">${nm}</a></div><div class="meta">${whoTag(o.quem)} ${meta}</div></div>
     <label class="chk"><input type="checkbox" id="ck-o-${slug(o.id)}" data-k="o-${o.id}"> gravado</label>
-    ${o.enquanto ? `<div class="mean"><b>Enquanto isso:</b> ${o.enquanto}</div>` : ''}
+    ${o.enquanto ? `<div class="mean"><b>${o.extra ? 'Obs.' : 'Enquanto isso'}:</b> ${o.enquanto}</div>` : ''}
   </li>`;
 }).join('');
 $('#why').innerHTML = D.porque.map(p => `<p>${p}</p>`).join('');
@@ -315,7 +318,7 @@ $('#videos').innerHTML = D.videos.map(v => {
   const pos = D.ordem.findIndex(o => o.id === v.id) + 1;
   const next = D.ordem[pos];
   const nextV = next && byId[next.id];
-  const termos = (C.video[v.id] || {}).conceitos || [];
+  const termos = (C.video[v.id] || {}).conceitos || C.extraConceitos[v.id] || [];
   const r = v.resumo;
   const steps = v.blocos.map((b, bi) => `<div class="step">
       <div class="tm">${b.t}<span>Bloco ${bi + 1} de ${v.blocos.length}</span></div>
@@ -331,7 +334,7 @@ $('#videos').innerHTML = D.videos.map(v => {
   return `<section class="band video view ${v.quem}" id="${sid}" data-q="${v.quem}">
    <div class="in">
     <a class="back" href="#ordem">← Ordem do dia</a>
-    <div class="vhead"><div><div class="id">Vídeo ${pos} de hoje · ${v.id} · ${P[v.quem].nome} · ${v.trilha}</div><h2>${v.titulo}</h2></div>
+    <div class="vhead"><div><div class="id">${D.ordem[pos - 1].extra ? 'Extra, era do Thales' : `Vídeo ${pos} de hoje`} · ${v.id} · ${P[v.quem].nome} · ${v.trilha}</div><h2>${v.titulo}</h2></div>
       <div class="stats"><div><b>${v.min} min</b>duração final</div><div><b>${v.estudio}</b>no estúdio (estim.)</div></div></div>
     <div class="res">
       <div><b>O que já foi feito</b><p>${r.antes}</p></div>
@@ -356,7 +359,7 @@ $('#videos').innerHTML = D.videos.map(v => {
 }).join('');
 
 // VO
-$('#vos').innerHTML = D.vos.map(v => {
+$('#vos').innerHTML = D.vos.concat(D.vosExtra).map(v => {
   copies.push(v.txt);
   return `<div class="vo ${v.quem}" data-q="${v.quem}"><div class="h"><b>${v.id}</b>${whoTag(v.quem)}</div>
   <q>${v.txt}</q><small>${v.dur} · imagem: ${v.visual}</small><p class="onde">${C.vo[v.id] || ''}</p>

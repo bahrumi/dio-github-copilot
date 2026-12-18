@@ -473,3 +473,198 @@ window.GUIA.videos = [
   entregar: ['<b>Mande para o Thales</b>: o link publicado e o código do commit. Ele precisa disso no D5.2.', 'Arquivo do vídeo: <code>D5.1_GIOVANE_B_T01.mp4</code>.']
 }
 ];
+
+// ===================================================================== Extras do desafio (eram do Thales)
+window.GUIA.videos.push(
+
+// ===================================================================== D3.2
+{
+  id: 'D3.2', quem: 'T', titulo: 'Implementando pontuação e progressão', min: 15, estudio: '45 min',
+  trilha: 'Desafio · Etapa 3 (Núcleo jogável)',
+  resumo: {
+    antes: `No D3.1 o Thales fez a primeira mecânica do Bit Factory: um botão que gera +1 de energia por clique. Ainda não tem meta, vitória nem melhoria.`,
+    agora: `Fechar o ciclo do jogo em duas etapas. <b>Primeiro:</b> meta de 100, mensagem de vitória, travar os botões e Reiniciar. <b>Depois:</b> a melhoria opcional (custa 10, dobra de preço, +1 de potência), que só pode ser comprada com saldo suficiente.`,
+    fim: `Jogo completo: gerar energia, comprar melhoria, vencer com 100 e reiniciar (0 / 1 / 10). É o ponto de partida do D4.1.`
+  },
+  decisao: `Este vídeo era do Thales. Quem gravar se apresenta normalmente; o conteúdo não muda. Faça as <b>duas etapas em sequência</b>, testando entre uma e outra. Se faltar tempo, a melhoria pode ficar só planejada: o roteiro permite (“depois upgrade, se tempo”).`,
+  baixar: [
+    { href: 'downloads/D3.2-bit-factory.zip', desc: 'O projeto inicial (estado D01: só o botão de gerar)' },
+    { href: 'downloads/reserva-D02-meta.zip', desc: 'Reserva da etapa 1: já com meta, vitória e reiniciar' },
+    { href: 'downloads/reserva-D02.zip', desc: 'Reserva final: já com a melhoria' },
+    { href: 'roteiros/D3.2.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Descompacte <b>D3.2-bit-factory.zip</b>, abra só essa pasta e rode <code>npm ci</code>.`,
+    `Descompacte as duas reservas e rode <code>npm ci</code> nelas. Só para emergência.`,
+    `Rode <code>npm run dev</code> e confira: clicar em Gerar soma 1. Feche com Ctrl+C.`,
+    `Chat novo e o terminal aberto.`
+  ],
+  pasta: `D3.2-bit-factory`,
+  blocos: [
+    { t: '00:00–03:00', titulo: 'Explicar o que falta no jogo',
+      faca: [
+        'Rode <code>npm run dev</code> e mostre o jogo: clique algumas vezes, a energia sobe, mas nada acontece.',
+        'Abra o <code>INSTRUCOES.md</code> e leia as regras: vencer com 100, a melhoria desconta o custo, dobra o preço e dá +1 de potência, Reiniciar volta para 0/1/10.'
+      ],
+      fala: `Hoje o nosso jogo só tem uma ação: clicar e ganhar energia. Mas não tem objetivo, então não tem por que continuar jogando. Vamos fechar o ciclo. Primeiro, uma meta: chegar a 100 de energia. Depois, uma decisão para o jogador: gastar energia numa melhoria que faz cada clique render mais. A melhoria custa 10, dobra de preço a cada compra e aumenta a potência em 1. E uma regra importante: não dá para comprar sem saldo. É isso que transforma cliques em decisões.`,
+      confira: 'O aluno sabe as duas coisas que vão ser feitas.' },
+    { t: '03:00–09:00', titulo: 'Etapa 1: meta, vitória e reiniciar',
+      faca: [
+        'Chat novo, anexe o <code>INSTRUCOES.md</code> e cole o prompt abaixo.',
+        'Abra o diff: vai mudar o <code>src/main.js</code> (contagem até 100, travar no fim, Reiniciar) e o <code>index.html</code> (botões novos). Aceite.',
+        'Teste: clique até 100. Aparece “Vitória!” e o botão de gerar trava.',
+        'Clique em Reiniciar: volta para 0.'
+      ],
+      prompt: { id: 'D3.2-P01', txt: 'Implemente objetivo de 100 unidades acumuladas, mensagem de vitória, bloqueio de ações após vencer e Reiniciar que restaura energia 0, potência 1 e custo 10. Preserve a mecânica existente. Depois de validarmos, planeje o upgrade opcional.' },
+      fala: `Uma coisa de cada vez. Primeiro fecho o ciclo do jogo: meta, vitória e reiniciar. A melhoria fica para depois, quando isso estiver funcionando. <i>(Depois do diff:)</i> Ele adicionou a meta, a mensagem e o botão de reiniciar. Vamos testar: cliques até 100... vitória, e o botão travou. Reinicio: tudo zerado. A primeira etapa está validada.`,
+      confira: 'Vitória com 100, botão travado, Reiniciar volta a 0.' },
+    { t: '09:00–13:00', titulo: 'Etapa 2: a melhoria (com saldo suficiente)',
+      faca: [
+        'Cole o prompt abaixo e aceite as mudanças depois de olhar o diff.',
+        'Teste nesta ordem, falando os números:',
+        '<b>9</b> de energia → clique em Melhorar: tem que <b>recusar</b> (“Faltam 1…”).',
+        '<b>10</b> → Melhorar: energia 0, potência 2, custo 20.',
+        'Mais 10 cliques (dão 20) → Melhorar: energia 0, potência 3, custo 40.',
+        'Mais 34 cliques → passa de 100: <b>vitória</b> com 102 e tudo trava.',
+        'Reiniciar: volta para 0 / 1 / 10.'
+      ],
+      prompt: { id: 'D3.2-P02', txt: 'Adicione a melhoria opcional: custo inicial 10, dobra a cada compra e potência aumenta em 1; desconte o custo apenas com saldo suficiente, sem energia negativa. Bloqueie após vitória. Explique testes.' },
+      fala: `Agora a melhoria. E eu deixo claro no pedido a regra mais importante: só desconta se tiver saldo, nunca energia negativa. Vamos testar os casos difíceis primeiro. Com 9, a melhoria custa 10: tem que recusar. Recusou. Com 10, compro: energia zero, potência 2, e o próximo custo dobrou para 20. Agora cada clique vale 2. Compro de novo com 20. E vou até a vitória. Reinicio: tudo de volta ao começo.`,
+      confira: '9 recusa; 10 → 0/2/20; 20 → 0/3/40; vitória; Reiniciar 0/1/10.' },
+    { t: '13:00–15:00', titulo: 'Registrar o que foi feito',
+      faca: [
+        'Abra o <code>PROMPTS.md</code> e preencha a linha “Núcleo jogável” e “Melhoria”: o pedido, o que ele sugeriu, sua decisão e o resultado.',
+        'Abra o <code>TESTES.md</code> e preencha com os números que você viu.'
+      ],
+      fala: `Por último, anoto o que pedi, o que decidi e o que testei. Isso vai virar o README da entrega. E lembre: a sua regra pode ser diferente da nossa. Outro custo, outra meta, outro tema. O que importa é que ela esteja escrita e funcione.`,
+      confira: 'PROMPTS.md e TESTES.md preenchidos com dados reais.' }
+  ],
+  falhou: 'Se a etapa 1 sair errada, diga “corte” e continue pela <code>reserva-D02-meta</code>. Se a melhoria sair errada, continue pela <code>reserva-D02</code>. Se a compra com 9 for aceita, não esconda: é exatamente o tipo de erro que o D4.2 ensina a corrigir.',
+  entregar: ['PROMPTS.md e TESTES.md preenchidos.', 'Arquivo do vídeo: <code>D3.2_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+},
+
+// ===================================================================== D4.1
+{
+  id: 'D4.1', quem: 'T', titulo: 'Melhorando a experiência do jogador', min: 15, estudio: '40 min',
+  trilha: 'Desafio · Etapa 4 (Bom de jogar)',
+  resumo: {
+    antes: `No D3.2 o jogo ficou completo: gerar, comprar melhoria, vencer e reiniciar. Funciona, mas a tela é simples e não dá muito retorno ao jogador.`,
+    agora: `Deixar o jogo mais claro e agradável <b>sem mudar nenhuma regra</b>: um efeito rápido ao clicar, uma barra de progresso até 100, instruções claras, boa leitura, funcionar no celular e no teclado. Depois testar tudo de novo.`,
+    fim: `O mesmo jogo, mais bonito e acessível, com as regras intactas. É o ponto de partida do D4.2 (revisão).`
+  },
+  decisao: `Este vídeo era do Thales. O resultado visual vai sair diferente do da reserva: <b>tudo bem</b>, o Copilot varia. O que importa é que as regras continuem iguais, e isso você confere no bloco 3.`,
+  baixar: [
+    { href: 'downloads/D4.1-bit-factory.zip', desc: 'O projeto inicial (estado D02: jogo completo, visual simples)' },
+    { href: 'downloads/reserva-D03.zip', desc: 'Reserva: uma versão já melhorada' },
+    { href: 'roteiros/D4.1.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Descompacte <b>D4.1-bit-factory.zip</b>, abra só essa pasta e rode <code>npm ci</code>.`,
+    `Descompacte a reserva e rode <code>npm ci</code> nela.`,
+    `Ensaie o modo celular do navegador: F12 e depois Ctrl+Shift+M. Escolha uma largura de 360 px.`,
+    `Chat novo e o terminal aberto.`
+  ],
+  pasta: `D4.1-bit-factory`,
+  blocos: [
+    { t: '00:00–03:00', titulo: 'Mostrar o jogo antes da melhoria',
+      faca: [
+        '<code>npm run dev</code> e jogue um pouco.',
+        'Aponte o que pode melhorar: não dá para ver o quanto falta para 100, o clique não dá retorno visual, as instruções são curtas.'
+      ],
+      fala: `O jogo funciona, mas olha a experiência de quem joga. Eu clico e nada me diz que o clique deu certo, além do número. Não sei quanto falta para vencer. Uma boa interface ajuda o jogador a entender o que fazer. E não precisa de gráfico complexo: um retorno ao clicar, uma barra de progresso, um texto claro e cores fáceis de ler já mudam muito.`,
+      confira: 'O aluno sabe o que vai melhorar.' },
+    { t: '03:00–09:00', titulo: 'Pedir melhorias sem mudar regras',
+      faca: [
+        'Chat novo, anexe o <code>INSTRUCOES.md</code> e cole o prompt abaixo.',
+        'No diff, aponte o que mudou no <code>src/style.css</code> e no <code>index.html</code> (por exemplo, a barra de progresso).',
+        'Confira que a lógica do <code>src/main.js</code> (100, custo, potência) não mudou. Se mudou, recuse aquela parte.',
+        'Confira que ele não adicionou pacote nem imagem baixada da internet. Aceite.'
+      ],
+      prompt: { id: 'D4.1-P01', txt: 'Melhore a interface: feedback visual breve ao clique, indicador de progresso, instruções claras, contraste legível, layout adaptável e botões acessíveis por teclado quando aplicável. Preserve regras, não adicione dependências nem assets sem licença.' },
+      fala: `Peço as melhorias, mas com limites claros: preservar as regras, não instalar nada e não usar imagens sem licença. <i>(No diff:)</i> Aqui ele criou a barra de progresso. Aqui, o estilo novo. E aqui na lógica do jogo... nada mudou, que é o que eu queria. Mudar a aparência não pode mudar as regras.`,
+      confira: 'Só a aparência mudou; nenhuma dependência nova.' },
+    { t: '09:00–13:00', titulo: 'Testar no celular, no teclado e as regras',
+      faca: [
+        'Jogue no tamanho normal: o efeito ao clicar e a barra subindo.',
+        'F12 → Ctrl+Shift+M → 360 px: tudo cabe na tela, sem rolar para o lado.',
+        'Feche o modo celular. Use só o teclado: Tab até o botão Gerar e aperte Enter algumas vezes.',
+        'Repita as regras: com 9 a compra recusa, vença e reinicie (0 / 1 / 10).'
+      ],
+      fala: `Agora o teste. Primeiro no computador: o clique dá retorno e a barra mostra quanto falta. No tamanho de um celular, tudo cabe na tela. E tem gente que joga sem mouse: com Tab eu chego no botão e com Enter eu gero energia. Por último, o mais importante: as regras continuam iguais? Com 9 não compra, chega em 100 e vence, reinicia do zero. A aparência mudou, as regras não. Testar de novo é o que evita quebrar o que já funcionava.`,
+      confira: 'Celular sem rolagem lateral, teclado funciona, regras iguais.' },
+    { t: '13:00–15:00', titulo: 'Registrar as escolhas',
+      faca: [
+        'Abra o <code>README.md</code> e escreva, em uma ou duas linhas, o que mudou na interface e por quê.',
+        'Atualize o <code>PROMPTS.md</code> com o pedido e a sua decisão.'
+      ],
+      fala: `Anoto o que mudei e por quê. E um recado: o seu jogo não precisa ficar igual ao nosso. O que importa é que ele seja claro e fácil de usar para quem joga.`,
+      confira: 'README e PROMPTS.md atualizados.' }
+  ],
+  falhou: 'Se a melhoria quebrar alguma regra, mostre o problema e peça para ele desfazer só aquela parte. Se ficar muito ruim, diga “corte” e continue pela <code>reserva-D03</code>.',
+  entregar: ['Arquivo do vídeo: <code>D4.1_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+},
+
+// ===================================================================== D5.2
+{
+  id: 'D5.2', quem: 'T', titulo: 'Documentando e entregando o projeto', min: 10, estudio: '30 min',
+  trilha: 'Desafio · Etapa 5 (Publicar e entregar)',
+  resumo: {
+    antes: `No D5.1 o Giovane publicou o Bit Factory no GitHub Pages. O jogo tem um link público, mas o README ainda está em branco.`,
+    agora: `Escrever o README da entrega (o que é, como jogar, o que pedimos ao Copilot, o que corrigimos e o link), pedir ao Copilot só para organizar o texto, conferir os dois links e enviar. Fechar o desafio.`,
+    fim: `Repositório com README completo e o jogo no ar. Fim do curso e do desafio.`
+  },
+  decisao: `Este vídeo depende do D5.1: <b>só grave depois que o link do Pages estiver funcionando</b>. Use a mesma pasta do D5.1 (ela já está ligada ao GitHub) e troque o README dela pelo modelo em branco. Sem o link, grave só até 06:00.`,
+  baixar: [
+    { href: 'arquivos/README-modelo.md', desc: 'O README em branco que o aluno recebe (coloque no lugar do README da pasta)' },
+    { href: 'arquivos/README-exemplo-bit-factory.md', desc: 'Um README já preenchido, só como referência para você' },
+    { href: 'downloads/D5.2-bit-factory.zip', desc: 'Só se não tiver a pasta do D5.1 (sem ligação com o GitHub)' },
+    { href: 'roteiros/D5.2.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Abra a pasta do D5.1 (<code>D5.1-bit-factory</code>).`,
+    `Troque o conteúdo do <code>README.md</code> pelo <b>README-modelo.md</b>. Faça um commit disso antes de gravar (“Volta README ao modelo”), para o vídeo começar limpo.`,
+    `Tenha à mão: o link do jogo, o link do repositório, o <code>PROMPTS.md</code> e o <code>TESTES.md</code> preenchidos nos vídeos anteriores.`,
+    `Janela anônima pronta (Ctrl+Shift+N).`
+  ],
+  pasta: `D5.1-bit-factory (a do vídeo anterior)`,
+  blocos: [
+    { t: '00:00–03:00', titulo: 'Preencher o básico do README',
+      faca: [
+        'Abra o <code>README.md</code> (o modelo, com as seções entre colchetes).',
+        'Preencha com suas palavras: nome do jogo, Sobre o projeto, Como jogar, Tecnologias.',
+        'Em “Link do jogo”, cole o link do Pages.'
+      ],
+      fala: `O README é a vitrine do seu projeto: é a primeira coisa que alguém lê quando abre o repositório. Então eu escrevo com as minhas palavras. O nome do jogo, o objetivo, como jogar: clique para gerar energia, compre melhorias, chegue a 100. As tecnologias que usei. E o link do jogo publicado.`,
+      confira: 'As quatro primeiras seções e o link estão preenchidos.' },
+    { t: '03:00–06:00', titulo: 'Contar como foi feito e pedir revisão',
+      faca: [
+        'Preencha “Prompts e decisões” com 2 ou 3 pedidos do <code>PROMPTS.md</code> e uma decisão sua (ex.: recusar uma mudança grande).',
+        'Preencha “Problemas e correções” com o erro da compra com 9 (do D4.2) e como foi corrigido.',
+        'Preencha “Testes realizados” a partir do <code>TESTES.md</code>.',
+        'Chat novo, anexe o <code>README.md</code>, cole o prompt abaixo e revise o texto que ele sugerir. Aceite só o que for verdade.'
+      ],
+      prompt: { id: 'D5.2-P01', txt: 'Revise meu README usando somente as informações que forneci. Organize objetivo, regras, tecnologias, prompts, decisões, problema corrigido, testes e URL. Não invente resultados ou links.' },
+      fala: `A parte mais importante da entrega é contar como você trabalhou com o agente: o que pediu, o que decidiu e o que corrigiu. Aqui eu coloco o problema da compra com 9 de energia e a correção. Agora peço ao Copilot só para organizar o texto, usando apenas o que eu escrevi. Ele pode ajudar na redação, mas não pode inventar teste nem experiência. <i>(Se ele inventar algo:)</i> Olha, isso aqui eu não fiz, então eu tiro.`,
+      confira: 'Nada no README é inventado.' },
+    { t: '06:00–08:00', titulo: 'Conferir os dois links e enviar',
+      faca: [
+        'Na janela anônima, abra o link do <b>jogo</b> e jogue rapidamente.',
+        'Abra também o link do <b>repositório</b>.',
+        'Faça o commit do README (“Documenta o projeto”) e <code>git push</code>.',
+        'Recarregue a página do repositório e mostre o README aparecendo.'
+      ],
+      fala: `O link do repositório e o link do jogo são coisas diferentes, e a entrega precisa dos dois. Confiro os dois numa janela anônima, sem estar logado, que é como o avaliador vai ver. Faço o commit do README e envio. Pronto: o README aparece na página do repositório.`,
+      confira: 'Os dois links abrem sem login e o README está no GitHub.' },
+    { t: '08:00–10:00', titulo: 'Fechar o desafio',
+      faca: [
+        'Mostre o README pronto na página do repositório.',
+        'Mostre o jogo no ar.',
+        'Fale da entrega e do tema livre (sem tela nova).'
+      ],
+      fala: `Para entregar o desafio você precisa de três coisas: o link do seu repositório, o link do jogo publicado e um README contando o que você construiu, o que pediu ao agente e o que corrigiu. E lembre: você não precisa reproduzir o Bit Factory. O tema é livre. O objetivo é mostrar que você sabe orientar, revisar e testar um agente. Um projeto pequeno e bem testado vale mais do que um grande que você não consegue explicar. Parabéns por chegar até aqui e por concluir a sua primeira aplicação.`,
+      confira: 'Encerramento gravado.' }
+  ],
+  falhou: 'Se o push do README falhar, mostre o erro, resolva fora da gravação e grave só o bloco 3 de novo. Se o link do Pages não estiver funcionando, não grave os blocos 3 e 4: não declare entregue sem link.',
+  entregar: ['Arquivo do vídeo: <code>D5.2_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+}
+);

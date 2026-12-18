@@ -206,7 +206,14 @@ window.CONTEXTO = {
     }
   },
 
+  extraConceitos: {
+    'D3.2': [['Meta / condição de vitória', 'O que o jogador precisa alcançar para vencer (aqui, 100 de energia).'], ['Progressão', 'O jogo ficar diferente conforme você avança: comprar melhorias faz cada clique render mais.'], ['Potência', 'Quanto cada clique gera. Começa em 1 e sobe com a melhoria.'], ['Saldo suficiente', 'Só pode gastar se tiver energia igual ou maior que o custo.']],
+    'D4.1': [['Feedback visual', 'Um sinal rápido na tela de que a ação funcionou (o número “pulsa”).'], ['Indicador de progresso', 'A barra que mostra quanto falta para 100.'], ['Acessibilidade', 'Dar para usar sem mouse (Tab e Enter) e ler bem (contraste).'], ['Layout adaptável', 'A tela se ajustar ao tamanho do celular.'], ['Regressão', 'Algo que funcionava quebrar com a mudança.']],
+    'D5.2': [['README', 'O arquivo que aparece na página do repositório. É a apresentação do projeto.'], ['Link do repositório × link do jogo', 'github.com/... é o código; ...github.io/... é o jogo funcionando.'], ['Commit', 'Um registro das mudanças com uma mensagem.']]
+  },
   vo: {
+    'D1.1-VO': 'Entra no D1.1 (apresentação do desafio, em câmera, já gravada), por volta de 1:10, sobre o gameplay do Bit Factory.',
+    'D2.1-VO': 'Entra no D2.1 (tema e regras, em câmera, já gravada), por volta de 2:15, sobre o diagrama das quatro etapas.',
     'C2.1-VO': 'Entra no C2.1 (seu vídeo em câmera sobre o ciclo do agente), por volta de 1:15, sobre a animação das setas.',
     'C4.1-VO': 'Entra no C4.1 (seu vídeo em câmera sobre MCP e Skills), por volta de 1:35, sobre o diagrama das três caixas.',
     'C5.1-VO': 'Entra no C5.1 (seu vídeo em câmera sobre responsabilidade), por volta de 1:00, sobre o fluxo de quatro etapas.',
