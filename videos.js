@@ -63,7 +63,7 @@ window.GUIA.videos = [
   resumo: {
     antes: `No C3.2 você criou o <code>INSTRUCOES.md</code> e o Copilot resumiu as regras. O jogo continua sem pontos.`,
     agora: `Um experimento com duas cópias iguais do jogo. Na <b>A</b>, um pedido curto, sem contexto. Na <b>B</b>, um pedido detalhado com o <code>INSTRUCOES.md</code> anexado. Os dois pedem <b>só um plano</b>. Depois você compara as respostas. <b>Nenhum código muda.</b>`,
-    fim: `O código fica igual. O que sai daqui é o <b>plano B</b>: copie o texto e mande para o Thales, que implementa a pontuação no C3.4.`
+    fim: `O código fica igual. O que sai daqui é o <b>plano B</b>: copie o texto e guarde (mande para o Thales). Ele é usado no C3.4, que implementa a pontuação.`
   },
   baixar: [
     { href: 'downloads/C3.3-A-sem-contexto.zip', desc: 'Pasta A: o jogo sem nenhum arquivo de instruções' },
@@ -277,7 +277,7 @@ window.GUIA.videos = [
   resumo: {
     antes: `O Orbital está completo: pontos, 30 segundos e Reiniciar. Você abriu a aula 5 em câmera (C5.1) perguntando “como sabemos que funciona?” e citou justamente o botão de reiniciar.`,
     agora: `Numa cópia com erro preparado de propósito (os pontos não zeram ao reiniciar): mostrar o erro, pedir o diagnóstico antes de corrigir, autorizar só a correção pequena e testar de novo.`,
-    fim: `Reiniciar zera pontos e tempo, e o <code>TESTES.md</code> está preenchido. O Thales registra essa correção com Git no C5.3.`
+    fim: `Reiniciar zera pontos e tempo, e o <code>TESTES.md</code> está preenchido. No C5.3 essa correção é registrada com Git.`
   },
   baixar: [
     { href: 'downloads/C5.2-bug.zip', desc: 'O jogo com o erro preparado' },
@@ -666,5 +666,232 @@ window.GUIA.videos.push(
   ],
   falhou: 'Se o push do README falhar, mostre o erro, resolva fora da gravação e grave só o bloco 3 de novo. Se o link do Pages não estiver funcionando, não grave os blocos 3 e 4: não declare entregue sem link.',
   entregar: ['Arquivo do vídeo: <code>D5.2_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+}
+);
+
+// ===================================================== Extras do Thales: curso
+window.GUIA.videos.push(
+{
+  id: 'C2.4', quem: 'T', titulo: 'Executando e acompanhando o resultado', min: 6, estudio: '20 min',
+  trilha: 'Curso · Aula 2 (Do pedido ao código)',
+  resumo: {
+    antes: `No C2.3 (já gravado) o Copilot criou o projeto Orbital com Vite e PixiJS: um fundo de estrelas e um menu com o botão <b>Jogar</b>. Clicar em Jogar só esconde o menu. Não aparece nada para jogar.`,
+    agora: `Mostrar <b>onde acompanhar</b> o que o agente faz (terminal, navegador e console com F12) e pedir ao Copilot a área de jogo: <b>um alvo redondo parado no centro</b>. Ainda sem pontos.`,
+    fim: `Menu → Jogar → aparece o alvo no centro, sobre as estrelas. Clicar no alvo não faz nada (é o certo por enquanto). A pontuação entra no C3.4.`
+  },
+  decisao: `Este vídeo era do Thales. Quem gravar se apresenta normalmente. O projeto <b>já tem</b> a cena do PixiJS (é ela que desenha as estrelas). O pedido é <b>reutilizar</b> essa cena. Se o Copilot quiser criar outra cena, instalar pacote ou mexer no menu, recuse e peça para reutilizar a que existe.`,
+  baixar: [
+    { href: 'downloads/C2.4-orbital.zip', desc: 'O projeto inicial (estado 01: menu e estrelas)' },
+    { href: 'downloads/reserva-02-area-jogo.zip', desc: 'Reserva: já com o alvo no centro' },
+    { href: 'roteiros/C2.4.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Descompacte <b>C2.4-orbital.zip</b>, abra só essa pasta no VS Code e rode <code>npm ci</code>.`,
+    `Descompacte a reserva e rode <code>npm ci</code> nela. Só para emergência.`,
+    `Teste antes: <code>npm run dev</code>, abra o endereço, clique em Jogar: só estrelas. Feche com Ctrl+C (na gravação você roda de novo).`,
+    `Fonte do editor e do terminal grandes. Chat novo, no modo agente.`
+  ],
+  pasta: `C2.4-orbital`,
+  blocos: [
+    { t: '00:00–02:00', titulo: 'Rodar o jogo e mostrar onde acompanhar',
+      faca: [
+        'No terminal do VS Code (Ctrl+\') rode <code>npm run dev</code>.',
+        'O terminal mostra um endereço (algo como <code>http://localhost:5173</code>). Ctrl+clique nele para abrir no navegador.',
+        'Mostre o menu e clique em Jogar: o menu some e ficam só as estrelas.',
+        'Aperte F5: a página recarrega e volta ao menu.',
+        'Aperte F12 e abra a aba <b>Console</b>: não tem erro vermelho. Deixe o F12 aberto ou feche, como ficar melhor na tela.'
+      ],
+      fala: `Antes de pedir mais coisas ao agente, quero mostrar onde a gente acompanha o resultado. São três lugares. O terminal, que roda o projeto e mostra o endereço. O navegador, onde o jogo aparece. E o console, no F12, onde aparecem os erros. Se o navegador não abrir sozinho, copie o endereço que o terminal mostra. E se aparecer um erro, leia a mensagem e peça para o Copilot explicar. Não saia mudando coisas no chute. Agora repare: eu clico em Jogar e... só tem estrelas. Ainda não tem nada para jogar.`,
+      confira: 'Jogo rodando no navegador, console sem erro.' },
+    { t: '02:00–05:00', titulo: 'Pedir a área de jogo com um alvo parado',
+      faca: [
+        'No chat novo, cole o prompt abaixo e envie.',
+        'O Copilot vai explicar o plano e pedir aprovação. Leia em voz alta o resumo e responda: <b>Pode aplicar</b>.',
+        'Abra o diff do <code>src/main.js</code>: aparece um alvo feito de círculos, escondido no começo, que fica visível quando clica em Jogar. Aceite (Keep).',
+        'Se ele mexeu no <code>index.html</code> do menu, no <code>package.json</code> ou criou outra cena, recuse (Undo) e peça: “reutilize a cena existente e não altere o menu”.'
+      ],
+      prompt: { id: 'C2.4-P01', txt: 'Na área de jogo existente, inicialize ou reutilize a cena PixiJS v8 e desenhe um alvo circular visível sobre um fundo espacial simples. Não adicione pontuação nem temporizador. Preserve o menu; explique como testar. Solicite aprovação antes de alterar.' },
+      fala: `Vamos preparar a área de jogo, mas ainda sem pontuação. Só o alvo parado. Por quê? Porque assim eu descubro se o desenho funciona antes de colocar regras. Se der problema, eu sei exatamente onde está. Repare que eu pedi para ele explicar e pedir aprovação antes de mexer. <i>(Depois do diff:)</i> Ele criou o alvo com alguns círculos e deixou escondido até a pessoa clicar em Jogar. Mexeu só no main.js. É isso que eu quero.`,
+      confira: 'Só o <code>src/main.js</code> mudou e as mudanças foram aceitas.' },
+    { t: '05:00–06:00', titulo: 'Testar e fechar',
+      faca: [
+        'Volte ao navegador e aperte F5 (se não atualizou sozinho).',
+        'O menu continua igual. Clique em Jogar: o alvo aparece <b>no centro</b>.',
+        'Clique no alvo: nada acontece. Diga que isso é o esperado.',
+        'Olhe o console: sem erro.'
+      ],
+      fala: `Testando: o menu está igual, clico em Jogar e o alvo aparece no centro. Se eu clico nele, nada acontece, e está certo, porque ainda não pedimos pontuação. Cada etapa pequena tem um resultado que dá para confirmar. Agora temos uma base. Na próxima aula, a gente aprende a dar contexto para o agente antes de colocar as regras do jogo.`,
+      confira: 'Menu igual, alvo no centro, console limpo.' }
+  ],
+  falhou: 'Se a tela ficar preta ou aparecer erro vermelho no console: mostre o erro e peça ao Copilot para explicar (uma tentativa). Se não resolver, diga “corte”, pare o servidor (Ctrl+C) e continue pela <code>reserva-02-area-jogo</code> com <code>npm run dev</code>.',
+  entregar: ['Arquivo do vídeo: <code>C2.4_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+},
+
+{
+  id: 'C3.4', quem: 'T', titulo: 'Evoluindo nosso jogo (pontuação)', min: 7, estudio: '25 min',
+  trilha: 'Curso · Aula 3 (Contexto)',
+  resumo: {
+    antes: `No C3.2 escrevemos o <code>INSTRUCOES.md</code> com as regras do projeto. No C3.3 comparamos um pedido sem contexto (A) com um pedido com contexto (B): o <b>plano B</b> saiu muito mais claro. O jogo ainda é o do C2.4: um alvo parado no centro.`,
+    agora: `Colocar em prática o plano B: <b>clicar no alvo soma 10 pontos</b>, o placar aparece e o alvo pula para outro lugar, sempre inteiro dentro da tela. Testar: 3 acertos = 30, clicar no fundo não muda nada.`,
+    fim: `Placar “Pontos · 30” depois de três acertos, menu igual, sem temporizador. É o ponto de partida da Aula 4 (o temporizador entra pelo MCP no C4.3).`
+  },
+  decisao: `Este vídeo era do Thales. Você precisa do <b>texto do plano B</b> que saiu no C3.3 (a resposta do Copilot na janela B). Antes de gravar, cole esse texto num arquivo novo chamado <code>PLANO-PONTUACAO.md</code> dentro da pasta. Se perdeu o texto: fora da gravação, abra um chat novo, anexe o <code>INSTRUCOES.md</code>, cole o prompt C3.3-P02 (está no guia do C3.3) e salve a resposta nesse arquivo.`,
+  baixar: [
+    { href: 'downloads/C3.4-orbital.zip', desc: 'O projeto inicial (alvo parado + INSTRUCOES.md)' },
+    { href: 'downloads/reserva-03-pontuacao.zip', desc: 'Reserva: já com a pontuação funcionando' },
+    { href: 'roteiros/C3.4.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Descompacte <b>C3.4-orbital.zip</b>, abra só essa pasta e rode <code>npm ci</code>.`,
+    `Crie o <code>PLANO-PONTUACAO.md</code> na pasta com o texto do plano B (veja o aviso acima).`,
+    `Descompacte a reserva e rode <code>npm ci</code> nela. Só para emergência.`,
+    `Teste: <code>npm run dev</code>, Jogar, alvo parado no centro. Feche com Ctrl+C.`,
+    `Chat novo, no modo agente.`
+  ],
+  pasta: `C3.4-orbital`,
+  blocos: [
+    { t: '00:00–02:00', titulo: 'Relembrar o plano e explicar o que é “estado”',
+      faca: [
+        'Abra o <code>PLANO-PONTUACAO.md</code> e passe pelos pontos principais: 10 por alvo, o alvo muda de lugar, menu preservado, como testar.',
+        'Abra o <code>INSTRUCOES.md</code> e aponte duas regras: “cada alvo clicado vale exatamente 10 pontos; clique no fundo não vale” e “alvos inteiros dentro da área”.'
+      ],
+      fala: `No vídeo anterior, a gente viu que o pedido com contexto gerou um plano bem melhor. Agora vamos colocar esse plano em prática. A pontuação é o que a gente chama de <b>estado</b>: uma informação que o jogo guarda e que muda enquanto a gente joga. Cada clique válido aumenta dez pontos e move o alvo. E as regras já estão escritas aqui no arquivo de instruções: clique no fundo não vale, e o alvo tem que ficar inteiro dentro da tela.`,
+      confira: 'O aluno sabe a regra: +10 no alvo, fundo não vale.' },
+    { t: '02:00–05:00', titulo: 'Pedir a implementação e revisar o diff',
+      faca: [
+        'No chat novo, anexe o <code>INSTRUCOES.md</code> e o <code>PLANO-PONTUACAO.md</code> (clipe de anexar, ou arraste os arquivos para o chat).',
+        'Cole o prompt abaixo e envie.',
+        'Leia a explicação do fluxo <b>clique → evento → estado → resultado</b>.',
+        'Abra o diff. <code>index.html</code>: ganhou o placar (“Pontos”). <code>src/main.js</code>: ganhou a variável <code>pontos</code>, uma função que muda o alvo de lugar e o evento de clique no alvo (<code>pointertap</code>).',
+        'Aponte que a nova posição desconta o raio do alvo: é isso que mantém o alvo inteiro na tela.',
+        'Se ele mexeu no menu ou criou temporizador, recuse e peça só a pontuação. Se está certo, aceite.'
+      ],
+      prompt: { id: 'C3.4-P01', txt: 'Implemente o plano aprovado de pontuação: cada clique válido no alvo soma 10, atualiza a interface e reposiciona o alvo inteiramente dentro da área jogável. Preserve o menu e as instruções. Não implemente temporizador ainda. Explique o fluxo clique → evento → estado → resultado.' },
+      fala: `Vou pedir só esta regra. Não quero que o agente reescreva o menu nem coloque temporizador antes da hora. <i>(Depois da resposta:)</i> Olha a explicação: o jogador clica, o jogo recebe um evento, atualiza o estado, que são os pontos, e mostra o resultado na tela. No código, é exatamente isso: o evento de clique soma dez, atualiza o placar e chama a função que muda o alvo de lugar. E aqui ele desconta o tamanho do alvo para não deixar metade dele fora da tela.`,
+      confira: 'Mudaram só <code>index.html</code> e <code>src/main.js</code>, sem temporizador.' },
+    { t: '05:00–07:00', titulo: 'Testar: 3 acertos = 30, fundo não vale',
+      faca: [
+        'Rode <code>npm run dev</code> (se não estiver rodando) e clique em Jogar. O placar aparece em 0.',
+        'Clique no alvo no centro: <b>10</b>. Acerte nas duas posições seguintes: <b>30</b>.',
+        'Clique no fundo, longe do alvo: continua <b>30</b>.',
+        'Console (F12) sem erro.'
+      ],
+      fala: `O teste é simples: três cliques no alvo precisam dar trinta pontos. Dez... vinte... trinta. E um clique fora do alvo não pode mudar o placar. Clico no fundo: continua trinta. Funcionou, e funcionou porque a regra estava escrita antes de pedir. Na próxima aula, o agente vai buscar uma tarefa fora do chat: o temporizador.`,
+      confira: '30 pontos depois de 3 acertos; clique no fundo não muda.' }
+  ],
+  falhou: 'Se o placar não somar, somar errado ou o alvo sair da tela: mostre, peça uma correção pequena (uma tentativa). Se não resolver, diga “corte” e continue pela <code>reserva-03-pontuacao</code>.',
+  entregar: ['Arquivo do vídeo: <code>C3.4_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+},
+
+{
+  id: 'C5.3', quem: 'T', titulo: 'Entendendo Git e GitHub na prática', min: 7, estudio: '30 min',
+  trilha: 'Curso · Aula 5 (Revisar, testar e versionar)',
+  resumo: {
+    antes: `No C5.2 o Milan achou e corrigiu o bug do Reiniciar: os pontos não voltavam para zero (faltava <code>pontos = 0</code>). Até agora nada do projeto foi registrado com Git.`,
+    agora: `Explicar a diferença entre <b>Git</b> (o histórico no seu computador) e <b>GitHub</b> (onde você compartilha). Mostrar o caminho de uma mudança: ver o que mudou (<code>git status</code>, <code>git diff</code>), escolher o que entra (stage), pedir uma mensagem ao Copilot e fazer o commit. O Copilot entra como <b>professor</b>, não executa nada.`,
+    fim: `Numa cópia de treino, o histórico tem 2 commits: a versão com o bug e a correção. Esse histórico fica só no computador. O envio para o GitHub é no C5.4, com uma pasta limpa.`
+  },
+  decisao: `Este vídeo era do Thales. A pasta precisa de uma <b>preparação fora da câmera</b> (passos em “Preparar”): você cria um commit com a versão do bug e depois coloca o arquivo corrigido. Assim, na gravação, o Git já mostra a correção como mudança. O diagrama “computador → commits → nuvem” <b>não precisa ser desenhado</b>: a edição coloca, com a narração C5.3-VO, por volta de 0:40.`,
+  baixar: [
+    { href: 'downloads/C5.3-git.zip', desc: 'O jogo com o bug do reiniciar (estado 05), para virar o repositório de treino' },
+    { href: 'arquivos/main-corrigido.js', desc: 'O src/main.js já com a correção (pontos = 0)' },
+    { href: 'roteiros/C5.3.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Descompacte <b>C5.3-git.zip</b>, abra só essa pasta e rode <code>npm ci</code>.`,
+    `Confira se o Git sabe seu nome: <code>git config user.name</code>. Se vier vazio, configure agora (fora da câmera) com <code>git config --global user.name "Seu Nome"</code> e <code>git config --global user.email "seu@email"</code>.`,
+    `No terminal da pasta, rode um por vez: <code>git init -b main</code>, depois <code>git add .</code>, depois <code>git commit -m "Exercício: versão com falha no reiniciar"</code>.`,
+    `Agora baixe o <b>main-corrigido.js</b> e coloque no lugar do <code>src/main.js</code> (mesmo nome: <code>main.js</code>). Rode <code>git status</code>: tem que aparecer só <code>modified: src/main.js</code>.`,
+    `Limpe o terminal (<code>cls</code> ou <code>clear</code>) e abra um chat novo, no modo <b>Ask</b> (perguntar), porque o Copilot não vai executar nada.`
+  ],
+  pasta: `C5.3-git`,
+  blocos: [
+    { t: '00:00–02:00', titulo: 'Git × GitHub',
+      faca: [
+        'Abra o painel <b>Source Control</b> (ícone de ramos na barra da esquerda, ou Ctrl+Shift+G).',
+        'Mostre que aparece o <code>src/main.js</code> com um <b>M</b> (modificado).',
+        'Fale a explicação abaixo olhando para a câmera. A edição põe o diagrama por cima.'
+      ],
+      fala: `Até aqui a gente pediu, planejou, testou e corrigiu. Agora vamos guardar esse trabalho do jeito certo. Duas palavras que confundem muito: Git e GitHub. O Git é o histórico do seu código, aqui no seu computador. O GitHub é um serviço na internet para compartilhar esse histórico. E um commit é um registro de mudanças, como uma foto do projeto naquele momento. Fazer um commit não publica nada. Aqui no painel do Git, ele já mostra que um arquivo mudou: o main.js, onde foi a correção do reiniciar.`,
+      confira: 'Source Control aberto mostrando o <code>src/main.js</code> modificado.' },
+    { t: '02:00–04:00', titulo: 'O Copilot como professor; status e diff no terminal',
+      faca: [
+        'Cole o prompt abaixo no chat. Leia em voz alta a analogia que ele der e comente.',
+        'No terminal, rode <code>git status</code>: mostra <code>modified: src/main.js</code>.',
+        'Rode <code>git diff</code>: mostra uma linha verde com <code>+ pontos = 0</code>. Explique: o + é o que entrou.',
+        'Se o terminal ficar preso numa tela com “:” no fim, aperte <b>q</b> para sair.'
+      ],
+      prompt: { id: 'C5.3-P01', txt: 'Explique repositório, git status, git diff, stage, commit e push com uma analogia simples. Não execute comandos nem altere arquivos.' },
+      fala: `Vou usar o Copilot como professor. Repare que eu peço para ele explicar e não executar nada. Quem decide o que entra no histórico sou eu. <i>(Depois da resposta, comente a analogia.)</i> Agora no terminal. O git status diz quais arquivos mudaram: só o main.js. E o git diff mostra exatamente o que mudou dentro dele: esta linha verde, pontos igual a zero. É a correção do bug. Antes de registrar qualquer coisa, eu confiro.`,
+      confira: '<code>git diff</code> mostrou só a linha <code>pontos = 0</code>.' },
+    { t: '04:00–07:00', titulo: 'O que não entra, stage, mensagem e commit',
+      faca: [
+        'Abra o <code>.gitignore</code> e aponte: <code>node_modules/</code>, <code>dist/</code>, <code>.env*</code>. Explique cada um em uma frase.',
+        'No Source Control, passe o mouse no <code>src/main.js</code> e clique no <b>+</b>. Ele vai para “Staged Changes”. Clique no arquivo para ver o diff lado a lado.',
+        'Cole o prompt abaixo no chat. Se ele responder que não consegue ver as mudanças, copie a saída do <code>git diff --cached</code> do terminal e cole embaixo do prompt.',
+        'Escreva a mensagem sugerida na caixa de mensagem do Source Control (algo como “Zera os pontos ao reiniciar”) e clique em <b>Commit</b>.',
+        'No terminal: <code>git log --oneline</code>. Aparecem <b>2 commits</b>: o da falha e o da correção.'
+      ],
+      prompt: { id: 'C5.3-P02', txt: 'Com base apenas nas alterações visíveis, sugira uma mensagem curta de commit em português. Não execute git add, commit ou push.' },
+      fala: `Nem tudo vai para o histórico. Este arquivo, o gitignore, lista o que fica de fora: node_modules, que são as dependências instaladas e dá para baixar de novo. dist, que é gerado no build. E .env, onde ficam senhas e chaves. Senha nunca vai para o Git. Agora eu escolho o que entra no registro: só o main.js. Isso é o stage. Peço uma sugestão de mensagem ao Copilot, mas quem confirma sou eu. Uma boa mensagem diz o que foi feito: zera os pontos ao reiniciar. Commit. E no histórico estão os dois momentos: a versão com o bug e a correção. Isso ainda está só no meu computador. No próximo vídeo, a gente envia para o GitHub.`,
+      confira: '<code>git log --oneline</code> mostra 2 commits.' }
+  ],
+  falhou: 'Se aparecer “not a git repository”, a preparação não foi feita: diga “corte” e faça os passos de “Preparar”. Se o commit pedir nome e e-mail, corte e configure fora da câmera (sem mostrar o e-mail). Este histórico é de treino: <b>não envie</b> esta pasta para o GitHub.',
+  entregar: ['Arquivo do vídeo: <code>C5.3_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
+},
+
+{
+  id: 'C5.4', quem: 'T', titulo: 'Versionando e compartilhando o projeto', min: 6, estudio: '25 a 30 min',
+  trilha: 'Curso · Aula 5 (Revisar, testar e versionar)',
+  resumo: {
+    antes: `No C5.3 vimos status, diff, stage e commit numa cópia de treino. O jogo está pronto (alvo, 10 pontos, 30 segundos, reiniciar corrigido), mas só existe no computador.`,
+    agora: `Numa pasta limpa com a versão final, fazer o commit e <b>enviar (push)</b> para o repositório do curso no GitHub. Mostrar o código lá no site. Fechar o curso e convidar para o desafio.`,
+    fim: `O código do Orbital no GitHub, em <code>scorpion-bits/dio-copilot-orbital</code>, com o commit visível. Colocar o jogo no ar (GitHub Pages) <b>não é aqui</b>: fica para o desafio (D5.1).`
+  },
+  decisao: `Este vídeo precisa de <b>permissão para enviar código</b> ao repositório <code>scorpion-bits/dio-copilot-orbital</code>, e o repositório precisa estar <b>vazio</b>. Ninguém testou isso ainda (o mesmo problema do D5.1). Confirme com o Thales quem tem acesso. Sem acesso: grave os blocos 1 e 3 e deixe o bloco 2 para depois. <b>Não crie outro repositório</b> por conta própria (o kit pede para evitar duplicatas) e <b>nunca use “force”</b>. Não use o botão “Publish Branch” do VS Code: ele oferece criar um repositório novo.`,
+  baixar: [
+    { href: 'downloads/C5.4-orbital.zip', desc: 'A versão final do Orbital (estado 06), pasta limpa, sem Git' },
+    { href: 'roteiros/C5.4.md', desc: 'Roteiro original do Thales' }
+  ],
+  preparar: [
+    `Descompacte <b>C5.4-orbital.zip</b> (pasta nova, não a do C5.3), abra só ela e rode <code>npm ci</code>.`,
+    `Teste o jogo rápido: <code>npm run dev</code>, uma partida, Reiniciar zera. Feche com Ctrl+C.`,
+    `Teste o acesso sem enviar nada: <code>git ls-remote https://github.com/scorpion-bits/dio-copilot-orbital.git</code>. Se não imprimir nada e não der erro, o repositório existe e está vazio. Se pedir login, faça agora, fora da gravação.`,
+    `No navegador, entre na conta que tem acesso e abra <code>github.com/scorpion-bits/dio-copilot-orbital</code>. Feche abas pessoais e esconda e-mail, tokens e notificações.`,
+    `<code>git config user.name</code> tem que mostrar um nome (se não, veja o C5.3).`
+  ],
+  pasta: `C5.4-orbital`,
+  blocos: [
+    { t: '00:00–02:00', titulo: 'Commit da versão final',
+      faca: [
+        'No terminal da pasta: <code>git init -b main</code>.',
+        'Abra o Source Control (Ctrl+Shift+G). Passe pela lista e mostre que <b>não</b> aparece <code>node_modules</code> (o <code>.gitignore</code> segura).',
+        'Clique no <b>+</b> ao lado de “Changes” para colocar todos no stage.',
+        'Mensagem: <code>Versão final do Orbital</code>. Clique em <b>Commit</b>.',
+        'Terminal: <code>git log --oneline</code>. Um commit.'
+      ],
+      fala: `Esta é a versão final do jogo, numa pasta limpa. O histórico de treino do vídeo anterior fica só no computador. Primeiro, eu crio o repositório Git aqui. Confiro a lista do que vai entrar: os arquivos do jogo, e nada de node_modules. Revisei, então registro. E pronto: agora temos uma versão identificável do trabalho.`,
+      confira: '<code>git log --oneline</code> mostra 1 commit.' },
+    { t: '02:00–05:00', titulo: 'Enviar para o GitHub (push)',
+      faca: [
+        'No navegador, mostre a página do repositório: ainda <b>vazio</b>. Aponte o dono (<code>scorpion-bits</code>) e a visibilidade (o selo Public ou Private ao lado do nome).',
+        'No terminal: <code>git remote add origin https://github.com/scorpion-bits/dio-copilot-orbital.git</code>.',
+        'Depois: <code>git push -u origin main</code>.',
+        'Se abrir janela de login, diga “corte”, faça o login fora da câmera e rode o push de novo.',
+        'Volte ao navegador e aperte F5: aparecem os arquivos e o commit “Versão final do Orbital”.'
+      ],
+      fala: `Agora o envio. Antes de qualquer coisa, eu confiro para onde vai: o dono do repositório e se ele é público ou privado. Isso evita mandar código para o lugar errado. Eu ligo o meu repositório local a este endereço, que é o “origin”. E o push envia os meus commits para lá. Atualizo a página... e o código está no GitHub, com a mensagem do commit. Repare: isso é o código guardado e compartilhado. O jogo ainda não está no ar. Colocar no ar é o que vocês vão aprender no desafio.`,
+      confira: 'Arquivos e commit aparecem no GitHub.' },
+    { t: '05:00–06:00', titulo: 'Fechamento do curso',
+      faca: [
+        'Rode <code>npm run dev</code> e jogue uma partida curta.',
+        'Volte ao GitHub e mostre o histórico (o link de commits).',
+        'Feche olhando para a câmera.'
+      ],
+      fala: `Você saiu de uma ideia e chegou a uma aplicação interativa, com regras, testes e histórico. E, principalmente, aprendeu a conduzir o agente: perguntar, planejar, executar e verificar. No desafio, você vai usar esse mesmo método para criar um jogo seu. Nos vemos lá.`,
+      confira: 'Recapitulou o ciclo e convidou para o desafio.' }
+  ],
+  falhou: 'Se o push for <b>rejeitado</b> porque o repositório já tem conteúdo: não force, pare e fale com o Thales. Se der <b>403</b> ou “permission denied”: a conta não tem acesso; grave só os blocos 1 e 3. Se errar o endereço do remote: <code>git remote set-url origin</code> com o endereço certo e rode o push de novo.',
+  entregar: ['Para o Thales: link do repositório e o código do commit (os 7 caracteres do <code>git log --oneline</code>).', 'Arquivo do vídeo: <code>C5.4_NOME_B_T01.mp4</code> (com o nome de quem gravou).']
 }
 );

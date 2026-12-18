@@ -22,14 +22,22 @@ Site: https://bahrumi.github.io/dio-github-copilot/
 
 ### Se sobrar tempo: adiantar o Thales
 
-10. **D3.2 — Implementando pontuação e progressão** · Thales · 15 min de vídeo
-   - Obs.: Extra: era do Thales. Quem estiver livre pode adiantar.
-11. **D4.1 — Melhorando a experiência do jogador** · Thales · 15 min de vídeo
-   - Obs.: Extra: era do Thales. Pode gravar em qualquer ordem em relação ao D3.2 (as pastas são independentes).
-12. **D5.2 — Documentando e entregando o projeto** · Thales · 10 min de vídeo
-   - Obs.: Extra: só depois que o link do D5.1 estiver funcionando.
-13. **Narrações do desafio (2)** · Thales
-   - Obs.: Extra: as duas narrações do desafio (D1.1 e D2.1).
+10. **C2.4 — Executando e acompanhando o resultado** · Thales · 6 min de vídeo
+   - Obs.: Curto e sem risco. Bom para começar os extras.
+11. **C3.4 — Evoluindo nosso jogo (pontuação)** · Thales · 7 min de vídeo
+   - Obs.: Precisa do texto do plano B que saiu no C3.3. Guarde esse texto!
+12. **C5.3 — Entendendo Git e GitHub na prática** · Thales · 7 min de vídeo
+   - Obs.: Tem uma preparação com Git fora da câmera (5 min). Pasta própria, não depende do C5.2.
+13. **D3.2 — Implementando pontuação e progressão** · Thales · 15 min de vídeo
+   - Obs.: Pasta própria. Pode gravar em qualquer ordem em relação ao D4.1.
+14. **D4.1 — Melhorando a experiência do jogador** · Thales · 15 min de vídeo
+   - Obs.: Pasta própria. Pode gravar em qualquer ordem em relação ao D3.2.
+15. **C5.4 — Versionando e compartilhando o projeto** · Thales · 6 min de vídeo
+   - Obs.: Só com acesso de envio ao repositório scorpion-bits/dio-copilot-orbital confirmado.
+16. **D5.2 — Documentando e entregando o projeto** · Thales · 10 min de vídeo
+   - Obs.: Só depois que o link do D5.1 estiver funcionando.
+17. **Narrações do Thales (5)** · Thales
+   - Obs.: As cinco narrações que eram do Thales (C2.3, C3.1, C5.3, D1.1, D2.1).
 
 ## Antes do primeiro REC
 

@@ -37,17 +37,21 @@ window.GUIA = {
     { id: 'D4.2', quem: 'M', enquanto: 'Giovane testa o push do D5.1 (git ls-remote) sem publicar nada.' },
     { id: 'D5.1', quem: 'G', enquanto: 'Milan ensaia as narrações.' },
     { id: 'VO', quem: 'MG', enquanto: '' },
-    { id: 'D3.2', quem: 'T', extra: true, enquanto: 'Extra: era do Thales. Quem estiver livre pode adiantar.' },
-    { id: 'D4.1', quem: 'T', extra: true, enquanto: 'Extra: era do Thales. Pode gravar em qualquer ordem em relação ao D3.2 (as pastas são independentes).' },
-    { id: 'D5.2', quem: 'T', extra: true, enquanto: 'Extra: só depois que o link do D5.1 estiver funcionando.' },
-    { id: 'VO-D', quem: 'T', extra: true, enquanto: 'Extra: as duas narrações do desafio (D1.1 e D2.1).' }
+    { id: 'C2.4', quem: 'T', extra: true, enquanto: 'Curto e sem risco. Bom para começar os extras.' },
+    { id: 'C3.4', quem: 'T', extra: true, enquanto: 'Precisa do texto do plano B que saiu no C3.3. Guarde esse texto!' },
+    { id: 'C5.3', quem: 'T', extra: true, enquanto: 'Tem uma preparação com Git fora da câmera (5 min). Pasta própria, não depende do C5.2.' },
+    { id: 'D3.2', quem: 'T', extra: true, enquanto: 'Pasta própria. Pode gravar em qualquer ordem em relação ao D4.1.' },
+    { id: 'D4.1', quem: 'T', extra: true, enquanto: 'Pasta própria. Pode gravar em qualquer ordem em relação ao D3.2.' },
+    { id: 'C5.4', quem: 'T', extra: true, enquanto: 'Só com acesso de envio ao repositório scorpion-bits/dio-copilot-orbital confirmado.' },
+    { id: 'D5.2', quem: 'T', extra: true, enquanto: 'Só depois que o link do D5.1 estiver funcionando.' },
+    { id: 'VO-D', quem: 'T', extra: true, enquanto: 'As cinco narrações que eram do Thales (C2.3, C3.1, C5.3, D1.1, D2.1).' }
   ],
 
   porque: [
     '<b>Giovane abre o dia com C3.2 e C3.3.</b> São curtos, sem risco, e o C3.3 gera o <b>plano B</b> que o Thales usa no C3.4 à tarde.',
     '<b>Milan grava tudo dele em sequência.</b> C4.2 → C4.3 → C4.4 continuam na mesma pasta (o resultado de um é o começo do outro). C5.2 e D4.2 são os dois de “achar e corrigir bug”, então o raciocínio é o mesmo. Uma troca de pessoa só.',
     '<b>D5.1 fica por último na tela.</b> É o mais longo (18 min) e o mais arriscado: depende de acesso ao GitHub e do Actions. Isso dá a manhã inteira para o Giovane resolver o acesso. E a URL que sair dele é necessária para o D5.2 do Thales à tarde.',
-    '<b>Se sobrar tempo, adiantem o Thales</b> (itens 10 a 13). O D5.2 só depois do link do D5.1 funcionar.',
+    '<b>Se sobrar tempo, adiantem o Thales</b> (itens 10 a 17), na ordem da lista: primeiro os sem risco, depois os que dependem do GitHub (C5.4 e D5.2).',
     '<b>Narrações no final</b>, todas de uma vez: é só voz, sem tela, e o kit pede gravar depois da tela.'
   ],
 
@@ -65,6 +69,12 @@ window.GUIA = {
       txt: 'O Vite gera a versão de distribuição. O GitHub Actions executa o processo de build e publica os arquivos no GitHub Pages. Depois, verificamos o endereço final no navegador.' }
   ],
   vosExtra: [
+    { id: 'C2.3-VO', quem: 'T', dur: '18 s', visual: 'Três cartões: linguagem, renderização, desenvolvimento.',
+      txt: 'PixiJS cuida da renderização de elementos gráficos. Vite ajuda a executar e preparar a aplicação. JavaScript define o comportamento. Usamos essas ferramentas para praticar o trabalho com agentes.' },
+    { id: 'C3.1-VO', quem: 'T', dur: '20 s', visual: 'Prompt genérico à esquerda, detalhado à direita.',
+      txt: 'Um pedido genérico deixa decisões em aberto. Ao explicar que cada clique vale dez pontos e que o menu deve permanecer igual, tornamos a tarefa mais clara e o resultado mais fácil de testar.' },
+    { id: 'C5.3-VO', quem: 'T', dur: '16 s', visual: 'Computador → commits → nuvem; não confundir push com deploy.',
+      txt: 'Git registra o histórico local do código. GitHub permite compartilhar esse histórico. Um commit registra alterações; o push envia os commits para o repositório remoto.' },
     { id: 'D1.1-VO', quem: 'T', dur: '20 s', visual: 'Gameplay do exemplo com contador e vitória.',
       txt: 'Começamos com zero energia. Cada clique produz um recurso. O jogador pode economizar ou investir em melhorias. Ao acumular cem unidades, alcança o objetivo. Você pode escolher outro tema.' },
     { id: 'D2.1-VO', quem: 'T', dur: '15 s', visual: 'Quatro etapas: ação, evento, estado, resultado.',

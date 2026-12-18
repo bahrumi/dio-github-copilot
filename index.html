@@ -218,7 +218,7 @@ footer{color:var(--soft);font-size:14px}
   <div class="in">
     <h2>Mapa do curso: onde cada vídeo entra</h2>
     <p class="sub">A história completa, na ordem em que o aluno assiste. Assim vocês sabem o que veio antes e o que vem depois de cada gravação.</p>
-    <div class="legend"><span class="st feito">já gravado</span><span class="st hoje">hoje, Milan e Giovane</span><span class="st tarde">Thales, à tarde</span></div>
+    <div class="legend"><span class="st feito">já gravado</span><span class="st hoje">hoje, Milan e Giovane</span><span class="st tarde">era do Thales (tem guia, dá para adiantar)</span></div>
     <div class="map" id="map"></div>
   </div>
 </section>
@@ -242,7 +242,7 @@ footer{color:var(--soft);font-size:14px}
   <div class="in">
     <a class="back" href="#ordem">← Ordem do dia</a>
     <h2>Narrações em off</h2>
-    <p class="sub">Gravar no final, só voz. Milan e Giovane, um depois do outro. As duas últimas (D1.1 e D2.1) eram do Thales: só se sobrar tempo.</p>
+    <p class="sub">Gravar no final, só voz. Milan e Giovane, um depois do outro. As cinco últimas (C2.3, C3.1, C5.3, D1.1 e D2.1) eram do Thales: só se sobrar tempo.</p>
     <div class="vos" id="vos"></div>
     <ul class="plain" id="vorules" style="margin-top:18px"></ul>
   </div>
@@ -255,7 +255,7 @@ footer{color:var(--soft);font-size:14px}
       <ul class="ck" id="th-ent"></ul>
     </div>
     <div>
-      <h2>O que fica com ele à tarde</h2>
+      <h2>O que era dele à tarde</h2><p style="margin:0 0 6px;color:var(--soft)">Todos agora têm guia neste site (itens 10 a 17 da ordem). O que vocês adiantarem, avisem a ele.</p>
       <p style="margin:0 0 6px"><b>Tela:</b> <span id="th-tela"></span></p>
       <p style="margin:0"><b>Narrações:</b> <span id="th-vo"></span></p>
     </div>
@@ -276,6 +276,7 @@ const slug = id => id.toLowerCase().replace(/\./g, '-');
 let store = {};
 try { store = JSON.parse(localStorage.getItem('guia-dio-1812') || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem('guia-dio-1812', JSON.stringify(store)); } catch (e) {} };
+D.videos.sort((a, b) => D.ordem.findIndex(o => o.id === a.id) - D.ordem.findIndex(o => o.id === b.id));
 const byId = Object.fromEntries(D.videos.map(v => [v.id, v]));
 const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const whoTag = q => `<span class="who ${q}">${q === 'MG' ? 'Milan + Giovane' : P[q].nome}</span>`;
@@ -283,9 +284,9 @@ const whoTag = q => `<span class="who ${q}">${q === 'MG' ? 'Milan + Giovane' : P
 // Ordem
 $('#list').innerHTML = D.ordem.map((o, i) => {
   const v = byId[o.id];
-  const nm = v ? `${v.id} · ${v.titulo}` : (o.id === 'VO-D' ? 'Narrações do desafio (2)' : 'Narrações em off (5)');
+  const nm = v ? `${v.id} · ${v.titulo}` : (o.id === 'VO-D' ? 'Narrações do Thales (5)' : 'Narrações em off (5)');
   const href = v ? '#' + slug(v.id) : '#narracoes';
-  const meta = v ? `${v.min} min de vídeo · ${v.estudio} de estúdio` : (o.id === 'VO-D' ? 'cerca de 5 min · só voz' : 'cerca de 15 min · só voz');
+  const meta = v ? `${v.min} min de vídeo · ${v.estudio} de estúdio` : (o.id === 'VO-D' ? 'cerca de 10 min · só voz' : 'cerca de 15 min · só voz');
   const sep = o.extra && !D.ordem[i - 1].extra ? `<li class="sep"><h3>Se sobrar tempo: adiantar o Thales</h3><p>Guias no mesmo formato. Quem gravar se apresenta normalmente; o conteúdo é o mesmo.</p></li>` : '';
   const bg = o.quem === 'MG' ? 'var(--navy)' : `var(--${P[o.quem].cor})`;
   return sep + `<li data-q="${o.quem}" data-k="o-${o.id}">
@@ -303,7 +304,7 @@ $('#rules').innerHTML = D.regras.map(r => `<li>${r}</li>`).join('');
 
 // Mapa do curso
 const C = window.CONTEXTO;
-const stLab = {feito:'já gravado', hoje:'hoje', tarde:'à tarde'};
+const stLab = {feito:'já gravado', hoje:'hoje', tarde:'era do Thales'};
 const nome = q => q === 'T' ? 'Thales' : P[q].nome;
 const chip = (v, cur) => {
   const link = byId[v[0]] ? `href="#${slug(v[0])}"` : '';

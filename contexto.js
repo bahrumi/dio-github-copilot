@@ -207,11 +207,18 @@ window.CONTEXTO = {
   },
 
   extraConceitos: {
+    'C2.4': [['Terminal', 'Onde o projeto roda (<code>npm run dev</code>) e mostra o endereço.'], ['Console (F12)', 'A parte do navegador que mostra erros do jogo.'], ['Cena (PixiJS)', 'A área de desenho do jogo. Já existe: é a que desenha as estrelas.'], ['Diff', 'A comparação do antes e depois de um arquivo.']],
+    'C3.4': [['Estado', 'Uma informação que o jogo guarda e que muda enquanto joga (aqui, os pontos).'], ['Evento', 'O aviso de que algo aconteceu, como um clique no alvo.'], ['Fluxo clique → evento → estado → resultado', 'Clica, o jogo recebe o evento, muda os pontos e mostra na tela.'], ['Plano B', 'O plano que o Copilot fez no C3.3 com o arquivo de instruções.']],
+    'C5.3': [['Git', 'O histórico do código no seu computador.'], ['GitHub', 'Serviço na internet para guardar e compartilhar esse histórico.'], ['git status / git diff', 'Quais arquivos mudaram / o que mudou dentro deles.'], ['Stage', 'Escolher o que entra no próximo commit (o + no Source Control).'], ['Commit', 'Um registro das mudanças com uma mensagem, como uma foto do projeto.'], ['.gitignore', 'Lista do que nunca entra no Git: dependências, build, senhas.']],
+    'C5.4': [['Repositório remoto (origin)', 'A cópia do repositório no GitHub.'], ['Push', 'Enviar seus commits para o GitHub.'], ['Push × publicar', 'Push guarda o código. Colocar o jogo no ar (Pages) é outra coisa e fica para o desafio.'], ['Visibilidade', 'Público (qualquer um vê) ou privado.']],
     'D3.2': [['Meta / condição de vitória', 'O que o jogador precisa alcançar para vencer (aqui, 100 de energia).'], ['Progressão', 'O jogo ficar diferente conforme você avança: comprar melhorias faz cada clique render mais.'], ['Potência', 'Quanto cada clique gera. Começa em 1 e sobe com a melhoria.'], ['Saldo suficiente', 'Só pode gastar se tiver energia igual ou maior que o custo.']],
     'D4.1': [['Feedback visual', 'Um sinal rápido na tela de que a ação funcionou (o número “pulsa”).'], ['Indicador de progresso', 'A barra que mostra quanto falta para 100.'], ['Acessibilidade', 'Dar para usar sem mouse (Tab e Enter) e ler bem (contraste).'], ['Layout adaptável', 'A tela se ajustar ao tamanho do celular.'], ['Regressão', 'Algo que funcionava quebrar com a mudança.']],
     'D5.2': [['README', 'O arquivo que aparece na página do repositório. É a apresentação do projeto.'], ['Link do repositório × link do jogo', 'github.com/... é o código; ...github.io/... é o jogo funcionando.'], ['Commit', 'Um registro das mudanças com uma mensagem.']]
   },
   vo: {
+    'C2.3-VO': 'Entra no C2.3 (primeira aplicação, já gravado), por volta de 1:00, sobre três cartões: linguagem, renderização, desenvolvimento.',
+    'C3.1-VO': 'Entra no C3.1 (por que contexto importa, já gravado), por volta de 0:40, sobre a comparação dos dois prompts.',
+    'C5.3-VO': 'Entra no C5.3 (Git e GitHub), por volta de 0:40, sobre o diagrama computador → commits → nuvem.',
     'D1.1-VO': 'Entra no D1.1 (apresentação do desafio, em câmera, já gravada), por volta de 1:10, sobre o gameplay do Bit Factory.',
     'D2.1-VO': 'Entra no D2.1 (tema e regras, em câmera, já gravada), por volta de 2:15, sobre o diagrama das quatro etapas.',
     'C2.1-VO': 'Entra no C2.1 (seu vídeo em câmera sobre o ciclo do agente), por volta de 1:15, sobre a animação das setas.',
