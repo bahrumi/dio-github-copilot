@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravação DIO de hoje</title>
+<meta name="claude:search" content="Guia de estúdio para gravar aulas em vídeo de um curso sobre GitHub Copilot: ordem de gravação do dia, e para cada vídeo o que preparar, o que mostrar na tela, o que falar em cada bloco de tempo, os prompts para copiar e o que entregar. Inclui textos de narração e checklist com marcações. Parece uma folha de controle de produção ou um roteiro de gravação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#17222d,#e6edf3);--soft:light-dark(#566472,#9fb0bf);
+--line:light-dark(#dfe5ea,#263646);--tint:light-dark(#f2f5f7,#132130);
+--navy:#14273a;--g:light-dark(#0a7a6a,#3cc2ad);--gbg:light-dark(#e3f4f1,#0f2b28);
+--m:light-dark(#2b56b5,#7fa2f0);--mbg:light-dark(#e7edfb,#16223d);--warn:light-dark(#9a4a00,#ffb366);--warnbg:light-dark(#fff3e4,#2e2112)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1100px;margin-inline:auto}
+code{font:0.9em ui-monospace,Consolas,monospace;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.1;margin:0}
+a{color:inherit}
+header{background:var(--navy);color:#fff}
+header .top{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#8fd6cb}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800;margin:14px 0 10px}
+header p{margin:0;color:#c9d5e0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.facts div b{display:block;font-size:28px;line-height:1.1}
+.facts div{color:#c9d5e0;font-size:14px}
+.facts div b{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;border-radius:6px}
+nav a:hover{background:var(--tint)}
+nav .pill{color:#fff}
+.who{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.G{background:var(--g)}.M{background:var(--m)}.MG{background:linear-gradient(90deg,var(--m) 50%,var(--g) 50%)}
+:root[data-theme=dark] .who,:root .who{color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin-bottom:16px}
+.sub{color:var(--soft);margin:-8px 0 18px}
+/* ordem */
+ol.order{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.order li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ol.order li.done{opacity:.55}
+ol.order li.done .t{text-decoration:line-through}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.t{font-weight:700;font-size:17px}
+.t a{text-decoration:none}.t a:hover{text-decoration:underline}
+.meta{color:var(--soft);font-size:14px}
+.mean{grid-column:2/4;font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--g);cursor:pointer}
+.prog{height:10px;background:var(--tint);border-radius:99px;overflow:hidden;margin:4px 0 18px}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.why p{margin:0;padding:14px;background:var(--tint);border-radius:10px;font-size:15px}
+.tint{background:var(--tint)}
+ul.ck{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+ul.ck li label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;align-items:start;padding:8px 0;cursor:pointer}
+ul.ck input{width:22px;height:22px;margin-top:2px;accent-color:var(--g)}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:4px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+/* video */
+.video{border-top:6px solid var(--c)}
+.video.G{--c:var(--g);--cb:var(--gbg);background:var(--bg)}
+.video.M{--c:var(--m);--cb:var(--mbg);background:var(--bg)}
+.vhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.vhead .id{font-size:15px;font-weight:800;color:var(--c)}
+.vhead h2{margin:4px 0 0}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--soft)}.stats b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+.intro{background:var(--cb);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.intro h3{font-size:15px;color:var(--c);margin-bottom:6px}.intro p{margin:0;font-size:18px;max-width:75ch}
+.intro .goal{font-size:16px;margin-top:10px;color:var(--soft)}.intro .goal b{color:var(--ink)}
+.back{display:inline-block;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:12px;padding:8px 0}
+ul.dl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.dl li{display:grid;gap:2px}ul.dl span{font-size:14px;color:var(--soft)}
+.dlb{justify-self:start;font-weight:700;text-decoration:none;background:var(--c);color:#fff;padding:8px 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.dlb::before{content:"↓";margin-right:8px}
+.pasta{margin:0 0 8px;font-size:15px}
+.plist{margin-top:18px;padding:12px 14px;border:1px dashed var(--c);border-radius:10px;font-size:15px}
+.plist a{font-weight:700;color:var(--c)}
+.rh{font-size:20px;margin-top:26px}
+.prompt.doc pre{margin:0;padding:12px 14px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:260px;overflow:auto}
+.view{display:none}.view.on{display:block}
+body.solo .ov{display:none}
+.box{border-radius:10px;padding:14px 16px;background:var(--cb)}
+.box h3{font-size:15px;margin-bottom:8px;color:var(--c)}
+.alert{background:var(--warnbg);border-left:5px solid var(--warn);padding:12px 14px;border-radius:8px;margin-bottom:16px}
+.alert b:first-child{color:var(--warn)}
+.steps{display:grid;gap:0;margin:22px 0}
+.step{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.step .tm{font-weight:800;color:var(--c);font-size:15px;font-variant-numeric:tabular-nums}
+.step .lab{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:2px}
+.step .tela{margin-bottom:10px}
+.step .fala{font-size:17px;border-left:4px solid var(--c);padding-left:12px}
+.prompt{margin-top:12px;border:2px solid var(--c);border-radius:10px;overflow:hidden}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c);color:#fff;padding:4px 6px 4px 12px;font-weight:700;font-size:14px}
+.prompt .ph span small{font-weight:400;opacity:.9;margin-left:6px}
+.prompt button{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:0 14px;border:0;border-radius:6px;background:#fff;color:var(--navy);cursor:pointer}
+.prompt p{margin:0;padding:12px 14px;font-size:16px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.outs > div{padding:14px;border-radius:10px;background:var(--tint)}
+.outs h3{font-size:14px;margin-bottom:6px}
+.outs p,.outs ul{margin:0;font-size:15px}
+.outs ul{padding-left:18px}
+.vfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.vfoot a{font-size:14px;font-weight:600}
+@media(max-width:600px){.step{grid-template-columns:1fr}ol.order li{grid-template-columns:40px minmax(0,1fr)}ol.order li .chk{grid-column:2}.mean{grid-column:1/3}}
+/* vo */
+.vos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.vo{border-radius:10px;padding:16px;border:1px solid var(--line);border-top:5px solid var(--c);background:var(--bg)}
+.vo.G{--c:var(--g)}.vo.M{--c:var(--m)}
+.vo .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.vo .h b{font-size:17px}
+.vo q{display:block;font-size:19px;line-height:1.45;quotes:none;margin:6px 0 10px}
+.vo small{color:var(--soft);font-size:13px}
+.hide{display:none!important}
+footer{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band ov">
+  <div class="in">
+    <div class="top"><span>Scorpion Bits / DIO</span><span>Curso + Desafio GitHub Copilot</span><span id="hoje">18/12/2026</span></div>
+    <h1>Gravação de hoje: Milan e Giovane</h1>
+    <p>A ordem do dia e um guia por vídeo: o que preparar, o que mostrar, o que falar em cada bloco de tempo, o prompt para colar e o que entregar. Tudo tirado do kit do Thales, só reorganizado.</p>
+    <div class="facts">
+      <div><b>8</b>vídeos de tela</div>
+      <div><b>5</b>narrações em off</div>
+      <div><b>72 min</b>de vídeo final</div>
+      <div><b>cerca de 4 h</b>de estúdio (estimativa)</div>
+    </div>
+    <div class="filters" role="group" aria-label="Mostrar">
+      <button data-f="all" aria-pressed="true">Todos</button>
+      <button data-f="G" aria-pressed="false">Só Giovane</button>
+      <button data-f="M" aria-pressed="false">Só Milan</button>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Seções"><div class="in" id="nav"></div></nav>
+
+<section class="band ov" id="ordem">
+  <div class="in">
+    <h2>Ordem de gravação</h2>
+    <p class="sub">Marque cada vídeo quando o take for aprovado. Fica salvo neste navegador.</p>
+    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+    <p class="meta" id="progtxt" style="margin:-10px 0 14px"></p>
+    <ol class="order" id="list"></ol>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="band tint ov" id="antes">
+  <div class="in two">
+    <div>
+      <h2>Antes do primeiro REC</h2>
+      <ul class="ck" id="pre"></ul>
+    </div>
+    <div>
+      <h2>Regras de ouro</h2>
+      <ul class="plain" id="rules"></ul>
+    </div>
+  </div>
+</section>
+
+<div id="videos"></div>
+
+<section class="band tint view" id="narracoes">
+  <div class="in">
+    <a class="back" href="#ordem">← Ordem do dia</a>
+    <h2>Narrações em off</h2>
+    <p class="sub">Gravar no final, só voz. Milan e Giovane, um depois do outro.</p>
+    <div class="vos" id="vos"></div>
+    <ul class="plain" id="vorules" style="margin-top:18px"></ul>
+  </div>
+</section>
+
+<section class="band ov" id="thales">
+  <div class="in two">
+    <div>
+      <h2>Entregar para o Thales</h2>
+      <ul class="ck" id="th-ent"></ul>
+    </div>
+    <div>
+      <h2>O que fica com ele à tarde</h2>
+      <p style="margin:0 0 6px"><b>Tela:</b> <span id="th-tela"></span></p>
+      <p style="margin:0"><b>Narrações:</b> <span id="th-vo"></span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Montado a partir de GUIA_GRAVACAO.md, 00_producao, 02_roteiros_curso, 05_desafio/02_roteiros, 03_prompts e 04_formato_C_audios do ScorpionBits_DIO_Kit. Os tempos de estúdio são estimativas; os tempos de vídeo são as metas do roteiro.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.GUIA;
+const P = D.pessoas;
+const $ = s => document.querySelector(s);
+const slug = id => id.toLowerCase().replace(/\./g, '-');
+let store = {};
+try { store = JSON.parse(localStorage.getItem('guia-dio-1812') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('guia-dio-1812', JSON.stringify(store)); } catch (e) {} };
+const byId = Object.fromEntries(D.videos.map(v => [v.id, v]));
+const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const whoTag = q => `<span class="who ${q}">${q === 'MG' ? 'Milan + Giovane' : P[q].nome}</span>`;
+
+// Ordem
+$('#list').innerHTML = D.ordem.map((o, i) => {
+  const v = byId[o.id];
+  const nm = v ? `${v.id} · ${v.titulo}` : 'Narrações em off (5)';
+  const href = v ? '#' + slug(v.id) : '#narracoes';
+  const meta = v ? `${v.min} min de vídeo · ${v.estudio} de estúdio` : 'cerca de 15 min · só voz';
+  const bg = o.quem === 'MG' ? 'var(--navy)' : `var(--${P[o.quem].cor})`;
+  return `<li data-q="${o.quem}" data-k="o-${o.id}">
+    <span class="num" style="background:${bg}">${i + 1}</span>
+    <div><div class="t"><a href="${href}">${nm}</a></div><div class="meta">${whoTag(o.quem)} ${meta}</div></div>
+    <label class="chk"><input type="checkbox" id="ck-o-${slug(o.id)}" data-k="o-${o.id}"> gravado</label>
+    ${o.enquanto ? `<div class="mean"><b>Enquanto isso:</b> ${o.enquanto}</div>` : ''}
+  </li>`;
+}).join('');
+$('#why').innerHTML = D.porque.map(p => `<p>${p}</p>`).join('');
+
+// Antes / regras
+$('#pre').innerHTML = D.antes.map((a, i) => `<li><label><input type="checkbox" id="ck-pre-${i}" data-k="pre-${i}"><span>${a}</span></label></li>`).join('');
+$('#rules').innerHTML = D.regras.map(r => `<li>${r}</li>`).join('');
+
+// Vídeos
+let copies = [];
+$('#videos').innerHTML = D.videos.map((v, vi) => {
+  const sid = slug(v.id);
+  const prompts = v.blocos.filter(b => b.prompt);
+  const steps = v.blocos.map((b, bi) => {
+    let pr = '';
+    if (b.prompt) {
+      copies.push(b.prompt.txt);
+      pr = `<div class="prompt" id="${sid}-${b.prompt.id.split('-').pop().toLowerCase()}"><div class="ph"><span>Colar no Copilot · ${b.prompt.id}${b.promptNota ? `<small>${b.promptNota}</small>` : ''}</span><button type="button" data-c="${copies.length - 1}">Copiar</button></div><p>${b.prompt.txt}</p></div>`;
+    }
+    return `<div class="step"><div class="tm">${b.t}</div><div>
+      <div class="lab">Na tela</div><div class="tela">${b.tela}</div>
+      <div class="lab">Fale (com suas palavras)</div><div class="fala">${b.fala}</div>${pr}</div></div>`;
+  }).join('');
+  const textos = (v.textos || []).map(t => {
+    copies.push(t.txt);
+    return `<div class="prompt doc"><div class="ph"><span>${t.nome}</span><button type="button" data-c="${copies.length - 1}">Copiar</button></div><pre>${esc(t.txt)}</pre></div>`;
+  }).join('');
+  const next = D.ordem[D.ordem.findIndex(o => o.id === v.id) + 1];
+  const nextV = next && byId[next.id];
+  const pos = D.ordem.findIndex(o => o.id === v.id) + 1;
+  return `<section class="band video view ${v.quem}" id="${sid}" data-q="${v.quem}">
+   <div class="in">
+    <a class="back" href="#ordem">← Ordem do dia</a>
+    <div class="vhead"><div><div class="id">Vídeo ${pos} de hoje · ${v.id} · ${P[v.quem].nome} · ${v.trilha}</div><h2>${v.titulo}</h2></div>
+      <div class="stats"><div><b>${v.min} min</b>duração final</div><div><b>${v.estudio}</b>no estúdio (estim.)</div></div></div>
+    <div class="intro"><h3>O que acontece neste vídeo</h3><p>${v.intro}</p><p class="goal"><b>No fim do vídeo:</b> ${v.esperado}</p></div>
+    ${v.alerta ? `<div class="alert"><b>Atenção.</b> ${v.alerta}</div>` : ''}
+    <div class="two">
+      <div class="box"><h3>1. Baixar</h3><ul class="dl">${v.baixar.map(d => `<li><a class="dlb" href="${d.href}" download>${d.href.split('/').pop()}</a><span>${d.desc}</span></li>`).join('')}</ul></div>
+      <div class="box"><h3>2. Preparar antes do REC</h3><p class="pasta"><b>Pasta no VS Code:</b> ${v.pasta}</p><ul class="ck">${v.preparar.map((p, i) => `<li><label><input type="checkbox" id="ck-${sid}-p${i}" data-k="${v.id}-p${i}"><span>${p}</span></label></li>`).join('')}</ul></div>
+    </div>
+    ${textos ? `<div style="margin-top:16px">${textos}</div>` : ''}
+    <div class="plist"><b>Prompts que você vai colar no Copilot (${prompts.length}):</b> ${prompts.map(b => `<a href="#${sid}-${b.prompt.id.split('-').pop().toLowerCase()}">${b.prompt.id} aos ${b.t.split('–')[0]}</a>`).join(' · ')}. Eles estão no roteiro abaixo, no momento certo, com botão Copiar.</div>
+    <h3 class="rh">3. Gravar, bloco por bloco</h3>
+    <div class="steps">${steps}</div>
+    <div class="outs">
+      <div><h3>Frase para fechar</h3><p>${v.fechar}</p></div>
+      <div><h3>Se der errado</h3><p>${v.falhou}</p></div>
+      <div><h3>4. Entregar / registrar</h3><ul>${v.entregar.map(e => `<li>${e}</li>`).join('')}</ul></div>
+    </div>
+    <div class="vfoot"><a href="#ordem">← Voltar para a ordem</a>${nextV ? `<a href="#${slug(nextV.id)}">Próximo: ${nextV.id} (${P[nextV.quem].nome}) →</a>` : '<a href="#narracoes">Próximo: narrações →</a>'}</div>
+   </div></section>`;
+}).join('');
+
+// VO
+$('#vos').innerHTML = D.vos.map(v => {
+  copies.push(v.txt);
+  return `<div class="vo ${v.quem}" data-q="${v.quem}"><div class="h"><b>${v.id}</b>${whoTag(v.quem)}</div>
+  <q>${v.txt}</q><small>${v.dur} · imagem: ${v.visual}</small>
+  <label class="chk"><input type="checkbox" id="ck-${slug(v.id)}" data-k="${v.id}"> gravado (2 takes)</label></div>`;
+}).join('');
+$('#vorules').innerHTML = D.voRegras.map(r => `<li>${r}</li>`).join('');
+
+// Thales
+$('#th-ent').innerHTML = D.thales.entregar.map((t, i) => `<li><label><input type="checkbox" id="ck-th-${i}" data-k="th-${i}"><span>${t}</span></label></li>`).join('');
+$('#th-tela').textContent = D.thales.tela.join(', ');
+$('#th-vo').textContent = D.thales.vo.join(', ');
+
+// Nav
+$('#nav').innerHTML = `<a href="#ordem">Ordem</a><a href="#antes">Antes do REC</a>` +
+  D.videos.map(v => `<a class="pill who ${v.quem}" data-q="${v.quem}" href="#${slug(v.id)}">${v.id}</a>`).join('') +
+  `<a href="#narracoes">Narrações</a><a href="#thales">Thales</a>`;
+
+// Checkboxes
+const prog = () => {
+  const boxes = [...document.querySelectorAll('#list input')];
+  const n = boxes.filter(b => b.checked).length;
+  $('#bar').style.width = (100 * n / boxes.length) + '%';
+  $('#progtxt').textContent = `${n} de ${boxes.length} etapas gravadas`;
+  boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked));
+};
+document.querySelectorAll('input[data-k]').forEach(b => {
+  b.checked = !!store[b.dataset.k];
+  b.addEventListener('change', () => { store[b.dataset.k] = b.checked; save(); prog(); });
+});
+prog();
+
+// Copiar
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-c]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(copies[+b.dataset.c]); b.textContent = 'Copiado'; }
+  catch (err) { b.textContent = 'Selecione o texto'; }
+  setTimeout(() => { b.textContent = 'Copiar'; }, 1800);
+});
+
+// Filtro
+document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+  const f = btn.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === btn));
+  document.querySelectorAll('[data-q]').forEach(el => {
+    const q = el.dataset.q;
+    el.classList.toggle('hide', !(f === 'all' || q.includes(f)));
+  });
+}));
+// Rotas: cada vídeo é uma tela
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const el = h && document.getElementById(h);
+  const view = el && (el.classList.contains('view') ? el : el.closest('.view'));
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x === view));
+  document.body.classList.toggle('solo', !!view);
+  if (view && el === view) window.scrollTo(0, 0);
+  else if (el) el.scrollIntoView();
+  else window.scrollTo(0, 0);
+};
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
